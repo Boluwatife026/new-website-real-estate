@@ -365,8 +365,8 @@ export function ProfileView({
             Kora Rent Protection Active
           </p>
           <p className="text-[14px] text-[#5E6470]">
-            Every verified booking includes escrow protection and direct
-            landlord ID checks.
+            Every verified booking includes escrow protection and full Kora
+            Lagos concierge verification.
           </p>
         </div>
       </div>

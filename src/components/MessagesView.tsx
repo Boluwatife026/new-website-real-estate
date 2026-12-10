@@ -51,7 +51,7 @@ export function MessagesView({
               Messages
             </h1>
             <p className="mt-1 text-[16px] text-[#5E6470]">
-              Direct chats with verified landlords
+              Direct inquiries with Kora Lagos Concierge
             </p>
           </div>
 
@@ -71,21 +71,17 @@ export function MessagesView({
                       : "bg-[#FFFFFF] shadow-[0_2px_10px_rgba(17,19,21,0.05)] hover:shadow-[0_6px_18px_rgba(17,19,21,0.08)]"
                   }`}
                 >
-                  <img
-                    src={thread.landlord.avatar}
-                    alt={thread.landlord.name}
-                    className="h-12 w-12 shrink-0 rounded-full object-cover"
-                  />
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#111315] text-[18px] font-bold text-[#FFFFFF]">
+                    K
+                  </div>
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 truncate">
                         <span className="truncate text-[17px] font-semibold text-[#111315]">
-                          {thread.landlord.name}
+                          Kora Lagos Concierge
                         </span>
-                        {thread.landlord.verified && (
-                          <BadgeCheck className="h-4 w-4 shrink-0 text-[#0D7A5F]" />
-                        )}
+                        <BadgeCheck className="h-4 w-4 shrink-0 text-[#0D7A5F]" />
                       </div>
                       <span className="shrink-0 text-[14px] text-[#5E6470]">
                         {lastMsg?.timestamp}
@@ -132,20 +128,16 @@ export function MessagesView({
                   <ArrowLeft className="h-5 w-5" />
                 </button>
 
-                <img
-                  src={activeThread.landlord.avatar}
-                  alt={activeThread.landlord.name}
-                  className="h-11 w-11 shrink-0 rounded-full object-cover"
-                />
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#111315] text-[17px] font-bold text-[#FFFFFF]">
+                  K
+                </div>
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
                     <h2 className="truncate text-[18px] font-semibold text-[#111315]">
-                      {activeThread.landlord.name}
+                      Kora Lagos Concierge
                     </h2>
-                    {activeThread.landlord.verified && (
-                      <BadgeCheck className="h-4 w-4 shrink-0 text-[#0D7A5F]" />
-                    )}
+                    <BadgeCheck className="h-4 w-4 shrink-0 text-[#0D7A5F]" />
                   </div>
                   <p className="truncate text-[14px] text-[#5E6470]">
                     {activeThread.propertyTitle} •{" "}
@@ -231,8 +223,8 @@ export function MessagesView({
                 Select a conversation
               </h2>
               <p className="mt-1.5 max-w-xs text-[16px] text-[#5E6470]">
-                Choose a thread on the left to continue chatting with a
-                landlord.
+                Choose a thread on the left to continue chatting with Kora Lagos
+                Concierge.
               </p>
             </div>
           )}

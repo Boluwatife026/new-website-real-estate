@@ -396,42 +396,24 @@ function StandalonePropertyShareContent() {
               </div>
             </div>
 
-            {/* Verified Landlord */}
-            <div className="flex items-center gap-3.5 rounded-2xl border border-[#E5E7EB] bg-[#F6F7F9] p-4">
-              <img
-                src={property.landlord.avatar}
-                alt={property.landlord.name}
-                className="h-14 w-14 rounded-full object-cover ring-2 ring-[#FFFFFF]"
-              />
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <p className="text-[18px] font-semibold text-[#111315]">
-                    {property.landlord.name}
-                  </p>
-                  {property.landlord.verified && (
-                    <BadgeCheck className="h-5 w-5 text-[#0D7A5F]" />
-                  )}
-                </div>
-                <p className="text-[14px] text-[#5E6470]">
-                  {property.landlord.verified
-                    ? "Verified Property Owner"
-                    : "Property Owner"}{" "}
-                  • Lagos, Nigeria
-                </p>
-              </div>
-            </div>
-
             {/* Company Contact & WhatsApp Support */}
-            <div className="rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-4">
+            <div className="rounded-2xl border border-[#E5E7EB] bg-[#F6F7F9] p-4 sm:p-5">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="space-y-1">
-                  <p className="text-[18px] font-bold text-[#111315]">
-                    {COMPANY_CONTACT.name}
-                  </p>
+                  <div className="flex items-center gap-2">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#111315] text-[16px] font-bold text-[#FFFFFF]">
+                      K
+                    </span>
+                    <p className="text-[18px] font-bold text-[#111315]">
+                      {COMPANY_CONTACT.name}
+                    </p>
+                    <BadgeCheck className="h-5 w-5 text-[#0D7A5F]" />
+                  </div>
                   <p className="text-[14px] text-[#5E6470]">
-                    Need help verifying before paying? Contact our Lagos desk.
+                    Contact our Lagos desk to inquire, verify, or complete
+                    payment.
                   </p>
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[14px] font-medium text-[#111315]">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[14px] font-semibold text-[#111315]">
                     <a
                       href={COMPANY_CONTACT.phoneHref}
                       className="inline-flex items-center gap-1.5 hover:text-[#0D7A5F]"
@@ -787,8 +769,8 @@ function StandalonePropertyShareContent() {
                 <div className="flex items-center gap-2.5 rounded-2xl bg-[#F6F7F9] p-3.5 text-[14px] text-[#5E6470]">
                   <ShieldCheck className="h-5 w-5 shrink-0 text-[#0D7A5F]" />
                   <span>
-                    Funds are held securely in Kora Escrow and released to the
-                    landlord only after verification.
+                    Funds are held securely in Kora Escrow and processed by
+                    Kora Lagos upon verification.
                   </span>
                 </div>
 

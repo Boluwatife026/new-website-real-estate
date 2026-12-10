@@ -685,13 +685,13 @@ export const INITIAL_THREADS: ChatThread[] = [
       {
         id: "m-1",
         sender: "user",
-        text: "Hi Tunde, is The Mercer Glass Residence in VI available for inspection this week?",
+        text: "Hi Kora Lagos, is The Mercer Glass Residence in VI available for inspection this week?",
         timestamp: "10:14 AM",
       },
       {
         id: "m-2",
         sender: "landlord",
-        text: "Hello! Yes, it is available right now. I have open slots tomorrow at 11:00 AM or 3:00 PM — both physical inspection and live video tour work.",
+        text: "Hello! Yes, it is available right now. Our concierge team has open slots tomorrow at 11:00 AM or 3:00 PM — both physical inspection and live video tour work.",
         timestamp: "10:19 AM",
       },
     ],
@@ -709,13 +709,13 @@ export const INITIAL_THREADS: ChatThread[] = [
       {
         id: "m-3",
         sender: "user",
-        text: "Hi Amara, are the title documents (Governor's Consent / C of O) ready for verification on the Old Ikoyi duplex?",
+        text: "Hi Kora Lagos, are the title documents (Governor's Consent / C of O) ready for verification on the Old Ikoyi duplex?",
         timestamp: "Yesterday",
       },
       {
         id: "m-4",
         sender: "landlord",
-        text: "Yes, full Governor's Consent and survey plan are verified and ready for your legal team to inspect during viewing.",
+        text: "Yes, full Governor's Consent and survey plan are verified by our legal desk and ready for inspection during your viewing.",
         timestamp: "Yesterday",
       },
     ],

@@ -410,81 +410,63 @@ export function PropertyDetailSheet({
               </div>
             </div>
 
-            {/* Verified Landlord Card */}
-            <div className="rounded-2xl border border-[#E5E7EB] bg-[#F6F7F9] p-4">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3.5">
-                  <img
-                    src={property.landlord.avatar}
-                    alt={property.landlord.name}
-                    className="h-14 w-14 rounded-full object-cover ring-2 ring-[#FFFFFF]"
-                  />
+            {/* Company Contact & Inquiry Desk */}
+            <div className="rounded-2xl border border-[#E5E7EB] bg-[#F6F7F9] p-4 sm:p-5">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#111315] text-[20px] font-bold text-[#FFFFFF]">
+                    K
+                  </div>
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <p className="text-[18px] font-semibold text-[#111315]">
-                        {property.landlord.name}
+                      <p className="text-[18px] font-bold text-[#111315]">
+                        {COMPANY_CONTACT.name}
                       </p>
-                      {property.landlord.verified && (
-                        <BadgeCheck className="h-5 w-5 text-[#0D7A5F]" />
-                      )}
+                      <BadgeCheck className="h-5 w-5 text-[#0D7A5F]" />
                     </div>
                     <p className="text-[14px] text-[#5E6470]">
-                      {property.landlord.verified
-                        ? "Verified Landlord"
-                        : "Property Owner"}{" "}
-                      • {property.landlord.responseTime}
+                      Official Inquiry, Inspection &amp; Payment Desk •{" "}
+                      {COMPANY_CONTACT.officeHours}
                     </p>
                   </div>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => onMessageLandlord(property)}
-                  className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] px-4 text-[14px] font-semibold text-[#111315] hover:bg-[#111315] hover:text-[#FFFFFF] transition-colors"
-                >
-                  <MessageSquare className="h-4 w-4" />
-                  Message
-                </button>
               </div>
-            </div>
 
-            {/* Company Contact & WhatsApp Desk */}
-            <div className="rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-4 shadow-[0_2px_10px_rgba(17,19,21,0.04)]">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="space-y-1">
-                  <p className="text-[18px] font-bold text-[#111315]">
-                    {COMPANY_CONTACT.name}
-                  </p>
-                  <p className="text-[14px] text-[#5E6470]">
-                    {COMPANY_CONTACT.officeHours}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[14px] font-medium text-[#111315]">
-                    <a
-                      href={COMPANY_CONTACT.phoneHref}
-                      className="inline-flex items-center gap-1.5 hover:text-[#0D7A5F]"
-                    >
-                      <Phone className="h-4 w-4 text-[#0D7A5F]" />
-                      {COMPANY_CONTACT.phoneDisplay}
-                    </a>
-                    <a
-                      href={`mailto:${COMPANY_CONTACT.email}`}
-                      className="inline-flex items-center gap-1.5 hover:text-[#0D7A5F]"
-                    >
-                      <Mail className="h-4 w-4 text-[#0D7A5F]" />
-                      {COMPANY_CONTACT.email}
-                    </a>
-                  </div>
-                </div>
+              <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] font-semibold text-[#111315]">
+                <a
+                  href={COMPANY_CONTACT.phoneHref}
+                  className="inline-flex min-h-[36px] items-center gap-1.5 hover:text-[#0D7A5F]"
+                >
+                  <Phone className="h-4 w-4 text-[#0D7A5F]" />
+                  {COMPANY_CONTACT.phoneDisplay}
+                </a>
+                <a
+                  href={`mailto:${COMPANY_CONTACT.email}`}
+                  className="inline-flex min-h-[36px] items-center gap-1.5 hover:text-[#0D7A5F]"
+                >
+                  <Mail className="h-4 w-4 text-[#0D7A5F]" />
+                  {COMPANY_CONTACT.email}
+                </a>
+              </div>
 
+              <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <a
                   href={buildCompanyWhatsAppUrl(property)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0D7A5F] px-4 text-[15px] font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0D7A5F]/90"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#0D7A5F] px-4 text-[15px] font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0D7A5F]/90"
                 >
                   <MessageCircle className="h-5 w-5" />
                   Chat on WhatsApp
                 </a>
+                <button
+                  type="button"
+                  onClick={() => onMessageLandlord(property)}
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] px-4 text-[15px] font-semibold text-[#111315] transition-colors hover:bg-[#111315] hover:text-[#FFFFFF]"
+                >
+                  <MessageSquare className="h-5 w-5" />
+                  Message In App
+                </button>
               </div>
             </div>
 
@@ -599,8 +581,8 @@ export function PropertyDetailSheet({
                     {property.title} • {selectedDate} at {selectedTime}
                   </p>
                   <p className="mt-1 text-[14px] text-[#5E6470]">
-                    Added to your Profile &amp; {property.landlord.name} has
-                    been notified.
+                    Added to your Profile &amp; our {COMPANY_CONTACT.name} team
+                    has been notified.
                   </p>
                   <button
                     type="button"

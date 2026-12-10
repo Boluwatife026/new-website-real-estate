@@ -285,7 +285,7 @@ export function FilterBottomSheet({
                   Verified Homes Only
                 </p>
                 <p className="text-[14px] text-[#5E6470]">
-                  Physically inspected by Kora with verified landlords
+                  Physically inspected and title-verified by Kora Lagos
                 </p>
               </div>
             </div>
