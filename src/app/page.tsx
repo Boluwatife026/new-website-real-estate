@@ -37,6 +37,10 @@ const CATEGORIES: PropertyCategory[] = [
   "Duplexes",
   "Studios",
   "Short-Let",
+  "Land",
+  "Warehouses",
+  "Halls",
+  "Shops",
   "Verified",
 ];
 
@@ -134,6 +138,11 @@ export default function KoraMarketplaceApp() {
       if (selectedCategory === "Studios" && p.type !== "Studio") return false;
       if (selectedCategory === "Short-Let" && p.type !== "Short-Let")
         return false;
+      if (selectedCategory === "Land" && p.type !== "Land") return false;
+      if (selectedCategory === "Warehouses" && p.type !== "Warehouse")
+        return false;
+      if (selectedCategory === "Halls" && p.type !== "Hall") return false;
+      if (selectedCategory === "Shops" && p.type !== "Shop") return false;
       if (selectedCategory === "Verified" && !p.verified) return false;
 
       if (

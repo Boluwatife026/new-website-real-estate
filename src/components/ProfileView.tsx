@@ -18,7 +18,7 @@ import {
   PropertyType,
   ScheduledBooking,
 } from "@/types/property";
-import { formatPrice } from "@/data/properties";
+import { formatPrice, isCommercialOrLand } from "@/data/properties";
 
 interface ProfileViewProps {
   savedCount: number;
@@ -33,6 +33,10 @@ const PROPERTY_TYPES: PropertyType[] = [
   "Duplex",
   "Studio",
   "Short-Let",
+  "Land",
+  "Warehouse",
+  "Hall",
+  "Shop",
 ];
 
 const NEIGHBORHOODS = [
@@ -82,9 +86,14 @@ export function ProfileView({
       monthlyPrice: isForSale ? Math.round(numericPrice / 150) : numericPrice,
       annualPrice: isForSale ? Math.round(numericPrice / 14) : Math.round(numericPrice * 11),
       salePrice: isForSale ? numericPrice : undefined,
-      beds: type === "Studio" ? 0 : beds,
-      baths,
+      beds: type === "Studio" || isCommercialOrLand(type) ? 0 : beds,
+      baths: isCommercialOrLand(type) ? 1 : baths,
       sqft: numericSqft,
+      specsSummary: isCommercialOrLand(type)
+        ? `${numericSqft.toLocaleString("en-US")} sqft • ${type} • ${
+            isForSale ? "Verified Title" : "Commercial Ready"
+          }`
+        : undefined,
       verified: true,
       availableFrom: "Available Now",
       images: [
@@ -499,7 +508,7 @@ export function ProfileView({
                   </div>
                 </div>
 
-                {type !== "Studio" && (
+                {type !== "Studio" && !isCommercialOrLand(type) && (
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <p className="text-[15px] font-semibold text-[#111315]">

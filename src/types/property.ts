@@ -4,9 +4,21 @@ export type PropertyCategory =
   | "Duplexes"
   | "Studios"
   | "Short-Let"
+  | "Land"
+  | "Warehouses"
+  | "Halls"
+  | "Shops"
   | "Verified";
 
-export type PropertyType = "Apartment" | "Duplex" | "Studio" | "Short-Let";
+export type PropertyType =
+  | "Apartment"
+  | "Duplex"
+  | "Studio"
+  | "Short-Let"
+  | "Land"
+  | "Warehouse"
+  | "Hall"
+  | "Shop";
 
 export type ListingIntent = "rent" | "sale";
 
@@ -54,6 +66,7 @@ export interface Property {
   beds: number;
   baths: number;
   sqft: number;
+  specsSummary?: string;
   verified: boolean;
   availableFrom: string;
   images: string[];

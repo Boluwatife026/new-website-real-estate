@@ -1,4 +1,9 @@
-import { BillingCycle, ChatThread, Property } from "@/types/property";
+import {
+  BillingCycle,
+  ChatThread,
+  Property,
+  PropertyType,
+} from "@/types/property";
 
 export const INITIAL_PROPERTIES: Property[] = [
   {
@@ -427,6 +432,243 @@ export const INITIAL_PROPERTIES: Property[] = [
       { name: "Circle Mall", distance: "9 min drive" },
     ],
   },
+  {
+    id: "kora-110",
+    title: "Lekki Scheme 2 Dry Residential Land",
+    type: "Land",
+    listingIntent: "sale",
+    neighborhood: "Lekki Phase 1",
+    city: "Lagos, Nigeria",
+    address: "Plot 14, Lekki-Epe Express Corridor, Lagos",
+    monthlyPrice: 800000,
+    annualPrice: 9000000,
+    salePrice: 95000000,
+    beds: 0,
+    baths: 0,
+    sqft: 6458,
+    specsSummary: "600 sqm • Dry Land • C of O",
+    verified: true,
+    availableFrom: "C of O Verified",
+    images: [
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1628624747186-a941c476b7ef?auto=format&fit=crop&w=1200&q=80",
+    ],
+    description:
+      "Fenced and gated 600 sqm dry residential land in a fast-appreciating Lekki corridor. Paved access roads, drainage installed, electricity poles connected, and instant physical allocation.",
+    amenities: [
+      { id: "a1", label: "C of O Title", icon: "shield" },
+      { id: "a2", label: "Paved Roads", icon: "car" },
+      { id: "a3", label: "Perimeter Fence", icon: "lock" },
+      { id: "a4", label: "Power Grid", icon: "zap" },
+      { id: "a5", label: "Dry Table Land", icon: "trees" },
+      { id: "a6", label: "Estate Security", icon: "shield" },
+    ],
+    landlord: {
+      id: "l-2",
+      name: "Amara Okafor",
+      avatar:
+        "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80",
+      verified: true,
+      responseTime: "Replies in ~15 mins",
+      listingsCount: 12,
+      memberSince: "2021",
+    },
+    coordinates: { x: 86, y: 66 },
+    nearbyPlaces: [
+      { name: "Lekki-Epe Expressway", distance: "4 min drive" },
+      { name: "Novare Mall Sangotedo", distance: "10 min drive" },
+      { name: "Victoria Garden City", distance: "8 min drive" },
+    ],
+  },
+  {
+    id: "kora-111",
+    title: "Ikeja Industrial Logistics Warehouse",
+    type: "Warehouse",
+    listingIntent: "rent",
+    neighborhood: "Ikeja GRA",
+    city: "Lagos, Nigeria",
+    address: "28 Oba Akran Industrial Avenue, Ikeja",
+    monthlyPrice: 2200000,
+    annualPrice: 24000000,
+    beds: 0,
+    baths: 2,
+    sqft: 12500,
+    specsSummary: "12,500 sqft • High Bay • Trailer Dock",
+    verified: true,
+    availableFrom: "Available Now",
+    images: [
+      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&q=80",
+    ],
+    description:
+      "Clear-span 12,500 sqft commercial logistics warehouse with 9m eave height, heavy-duty reinforced concrete floor, 3-phase industrial transformer, administrative offices, and wide 40ft container turning bay.",
+    amenities: [
+      { id: "a1", label: "3-Phase Power", icon: "zap" },
+      { id: "a2", label: "Trailer Bay", icon: "car" },
+      { id: "a3", label: "24/7 Security", icon: "shield" },
+      { id: "a4", label: "Fiber Internet", icon: "wifi" },
+      { id: "a5", label: "Access Control", icon: "lock" },
+      { id: "a6", label: "Office AC", icon: "wind" },
+    ],
+    landlord: {
+      id: "l-5",
+      name: "Ngozi Nwosu",
+      avatar:
+        "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80",
+      verified: true,
+      responseTime: "Replies in ~12 mins",
+      listingsCount: 6,
+      memberSince: "2022",
+    },
+    coordinates: { x: 32, y: 16 },
+    nearbyPlaces: [
+      { name: "Oba Akran Road", distance: "2 min drive" },
+      { name: "Murtala Muhammed Cargo", distance: "12 min drive" },
+      { name: "Lagos-Ibadan Express", distance: "14 min drive" },
+    ],
+  },
+  {
+    id: "kora-112",
+    title: "The Civic Pavilion Event Hall",
+    type: "Hall",
+    listingIntent: "rent",
+    neighborhood: "Victoria Island",
+    city: "Lagos, Nigeria",
+    address: "9 Ozumba Mbadiwe Avenue, Victoria Island",
+    monthlyPrice: 1600000,
+    annualPrice: 18000000,
+    beds: 0,
+    baths: 6,
+    sqft: 6200,
+    specsSummary: "450 Guests • 6,200 sqft • Event Hall",
+    verified: true,
+    availableFrom: "Available Now",
+    images: [
+      "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1200&q=80",
+    ],
+    description:
+      "Acoustic-treated 450-capacity multipurpose event hall and conference venue on Ozumba Mbadiwe. Equipped with central cooling, dual standby soundproof generators, VIP green room, and 80-car valet lot.",
+    amenities: [
+      { id: "a1", label: "Central AC", icon: "wind" },
+      { id: "a2", label: "Dual Generators", icon: "zap" },
+      { id: "a3", label: "80-Car Parking", icon: "car" },
+      { id: "a4", label: "Event Security", icon: "shield" },
+      { id: "a5", label: "High-Speed Wi-Fi", icon: "wifi" },
+      { id: "a6", label: "VIP Suite", icon: "sparkles" },
+    ],
+    landlord: {
+      id: "l-1",
+      name: "Tunde Adeyemi",
+      avatar:
+        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      verified: true,
+      responseTime: "Replies in ~10 mins",
+      listingsCount: 8,
+      memberSince: "2022",
+    },
+    coordinates: { x: 42, y: 72 },
+    nearbyPlaces: [
+      { name: "Five Cowries Creek", distance: "2 min walk" },
+      { name: "Falomo Roundabout", distance: "5 min drive" },
+      { name: "Victoria Island CBD", distance: "3 min drive" },
+    ],
+  },
+  {
+    id: "kora-113",
+    title: "Admiralty Plaza Corner Retail Shop",
+    type: "Shop",
+    listingIntent: "rent",
+    neighborhood: "Lekki Phase 1",
+    city: "Lagos, Nigeria",
+    address: "18 Admiralty Way, Lekki Phase 1",
+    monthlyPrice: 480000,
+    annualPrice: 5200000,
+    beds: 0,
+    baths: 1,
+    sqft: 850,
+    specsSummary: "850 sqft • Glass Front • High Traffic",
+    verified: true,
+    availableFrom: "Available Now",
+    images: [
+      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1200&q=80",
+    ],
+    description:
+      "Ground-floor corner retail shop with floor-to-ceiling display glazing right on Admiralty Way. Ideal for boutique fashion, flagship showroom, pharmacy, or specialty cafe with heavy daily footfall.",
+    amenities: [
+      { id: "a1", label: "24/7 Power", icon: "zap" },
+      { id: "a2", label: "Customer Parking", icon: "car" },
+      { id: "a3", label: "Mall Security", icon: "shield" },
+      { id: "a4", label: "Fiber Ready", icon: "wifi" },
+      { id: "a5", label: "Split AC", icon: "wind" },
+      { id: "a6", label: "CCTV & Lock", icon: "lock" },
+    ],
+    landlord: {
+      id: "l-3",
+      name: "Chinedu Eze",
+      avatar:
+        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+      verified: true,
+      responseTime: "Replies in ~5 mins",
+      listingsCount: 5,
+      memberSince: "2023",
+    },
+    coordinates: { x: 69, y: 58 },
+    nearbyPlaces: [
+      { name: "Admiralty Way", distance: "1 min walk" },
+      { name: "Lekki Phase 1 Gate", distance: "5 min drive" },
+      { name: "Waterfront Promenade", distance: "4 min walk" },
+    ],
+  },
+  {
+    id: "kora-114",
+    title: "Yaba Commercial Plaza Shop (For Sale)",
+    type: "Shop",
+    listingIntent: "sale",
+    neighborhood: "Yaba",
+    city: "Lagos, Nigeria",
+    address: "44 Commercial Avenue, Sabo, Yaba",
+    monthlyPrice: 300000,
+    annualPrice: 3200000,
+    salePrice: 68000000,
+    beds: 0,
+    baths: 1,
+    sqft: 620,
+    specsSummary: "620 sqft • Ground Floor • Retail",
+    verified: true,
+    availableFrom: "Verified Title",
+    images: [
+      "https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80",
+    ],
+    description:
+      "Own a prime ground-floor commercial shop in a newly built Yaba plaza near major tech hubs and universities. High rental yield potential with steady foot traffic and dedicated customer parking.",
+    amenities: [
+      { id: "a1", label: "Verified Title", icon: "shield" },
+      { id: "a2", label: "Backup Power", icon: "zap" },
+      { id: "a3", label: "Plaza Parking", icon: "car" },
+      { id: "a4", label: "Fiber Ready", icon: "wifi" },
+      { id: "a5", label: "Access Control", icon: "lock" },
+      { id: "a6", label: "AC Installed", icon: "wind" },
+    ],
+    landlord: {
+      id: "l-4",
+      name: "Seyi Balogun",
+      avatar:
+        "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80",
+      verified: true,
+      responseTime: "Replies in ~20 mins",
+      listingsCount: 4,
+      memberSince: "2024",
+    },
+    coordinates: { x: 20, y: 34 },
+    nearbyPlaces: [
+      { name: "Sabo Yaba Hub", distance: "2 min walk" },
+      { name: "Tejuosho Market", distance: "5 min drive" },
+      { name: "Herbert Macaulay Way", distance: "1 min walk" },
+    ],
+  },
 ];
 
 export const INITIAL_THREADS: ChatThread[] = [
@@ -493,6 +735,15 @@ export function formatCompactPrice(amount: number): string {
     return `₦${Math.round(amount / 1_000)}k`;
   }
   return `₦${amount}`;
+}
+
+export function isCommercialOrLand(type: PropertyType): boolean {
+  return (
+    type === "Land" ||
+    type === "Warehouse" ||
+    type === "Hall" ||
+    type === "Shop"
+  );
 }
 
 export function getPropertyDisplayPrice(

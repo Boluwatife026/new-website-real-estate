@@ -31,7 +31,11 @@ import {
   Property,
   ScheduledBooking,
 } from "@/types/property";
-import { formatPrice, getPropertyDisplayPrice } from "@/data/properties";
+import {
+  formatPrice,
+  getPropertyDisplayPrice,
+  isCommercialOrLand,
+} from "@/data/properties";
 
 interface PropertyDetailSheetProps {
   property: Property | null;
@@ -269,26 +273,49 @@ export function PropertyDetailSheet({
             </div>
 
             {/* Key Specs Bar */}
-            <div className="grid grid-cols-3 gap-3 rounded-2xl bg-[#F6F7F9] p-4">
-              <div>
-                <p className="text-[14px] text-[#5E6470]">Bedrooms</p>
-                <p className="mt-0.5 text-[18px] font-semibold text-[#111315]">
-                  {bedsLabel}
-                </p>
+            {isCommercialOrLand(property.type) ? (
+              <div className="grid grid-cols-3 gap-3 rounded-2xl bg-[#F6F7F9] p-4">
+                <div>
+                  <p className="text-[14px] text-[#5E6470]">Category</p>
+                  <p className="mt-0.5 text-[18px] font-semibold text-[#111315]">
+                    {property.type}
+                  </p>
+                </div>
+                <div className="border-x border-[#E5E7EB] px-3">
+                  <p className="text-[14px] text-[#5E6470]">Total Size</p>
+                  <p className="mt-0.5 text-[18px] font-semibold text-[#111315]">
+                    {property.sqft.toLocaleString("en-US")} sqft
+                  </p>
+                </div>
+                <div className="pl-1">
+                  <p className="text-[14px] text-[#5E6470]">Listing</p>
+                  <p className="mt-0.5 text-[18px] font-semibold text-[#111315]">
+                    {isForSale ? "For Sale" : "For Rent"}
+                  </p>
+                </div>
               </div>
-              <div className="border-x border-[#E5E7EB] px-3">
-                <p className="text-[14px] text-[#5E6470]">Bathrooms</p>
-                <p className="mt-0.5 text-[18px] font-semibold text-[#111315]">
-                  {property.baths} {property.baths === 1 ? "Bath" : "Baths"}
-                </p>
+            ) : (
+              <div className="grid grid-cols-3 gap-3 rounded-2xl bg-[#F6F7F9] p-4">
+                <div>
+                  <p className="text-[14px] text-[#5E6470]">Bedrooms</p>
+                  <p className="mt-0.5 text-[18px] font-semibold text-[#111315]">
+                    {bedsLabel}
+                  </p>
+                </div>
+                <div className="border-x border-[#E5E7EB] px-3">
+                  <p className="text-[14px] text-[#5E6470]">Bathrooms</p>
+                  <p className="mt-0.5 text-[18px] font-semibold text-[#111315]">
+                    {property.baths} {property.baths === 1 ? "Bath" : "Baths"}
+                  </p>
+                </div>
+                <div className="pl-1">
+                  <p className="text-[14px] text-[#5E6470]">Floor Area</p>
+                  <p className="mt-0.5 text-[18px] font-semibold text-[#111315]">
+                    {property.sqft.toLocaleString("en-US")} sqft
+                  </p>
+                </div>
               </div>
-              <div className="pl-1">
-                <p className="text-[14px] text-[#5E6470]">Floor Area</p>
-                <p className="mt-0.5 text-[18px] font-semibold text-[#111315]">
-                  {property.sqft.toLocaleString("en-US")} sqft
-                </p>
-              </div>
-            </div>
+            )}
 
             {/* Description */}
             <div>

@@ -9,7 +9,11 @@ import {
   MapPin,
 } from "lucide-react";
 import { BillingCycle, Property } from "@/types/property";
-import { formatPrice, getPropertyDisplayPrice } from "@/data/properties";
+import {
+  formatPrice,
+  getPropertyDisplayPrice,
+  isCommercialOrLand,
+} from "@/data/properties";
 
 interface PropertyCardProps {
   property: Property;
@@ -188,15 +192,24 @@ export function PropertyCard({
         </div>
 
         <div className="mt-3 flex items-center gap-2 border-t border-[#E5E7EB] pt-3 text-[14px] font-medium text-[#111315]">
-          <span>{bedsLabel}</span>
-          <span className="text-[#5E6470]" aria-hidden="true">
-            •
-          </span>
-          <span>{bathsLabel}</span>
-          <span className="text-[#5E6470]" aria-hidden="true">
-            •
-          </span>
-          <span>{property.sqft.toLocaleString("en-US")} sqft</span>
+          {isCommercialOrLand(property.type) ? (
+            <span className="truncate">
+              {property.specsSummary ??
+                `${property.type} • ${property.sqft.toLocaleString("en-US")} sqft`}
+            </span>
+          ) : (
+            <>
+              <span>{bedsLabel}</span>
+              <span className="text-[#5E6470]" aria-hidden="true">
+                •
+              </span>
+              <span>{bathsLabel}</span>
+              <span className="text-[#5E6470]" aria-hidden="true">
+                •
+              </span>
+              <span>{property.sqft.toLocaleString("en-US")} sqft</span>
+            </>
+          )}
         </div>
       </div>
     </article>
