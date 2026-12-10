@@ -5,8 +5,10 @@ import {
   BadgeCheck,
   Building2,
   Calendar,
+  Check,
   CheckCircle2,
   ChevronRight,
+  Link2,
   MapPin,
   Plus,
   ShieldCheck,
@@ -18,7 +20,12 @@ import {
   PropertyType,
   ScheduledBooking,
 } from "@/types/property";
-import { formatPrice, isCommercialOrLand } from "@/data/properties";
+import {
+  buildPropertyShareUrl,
+  copyTextToClipboard,
+  formatPrice,
+  isCommercialOrLand,
+} from "@/data/properties";
 
 interface ProfileViewProps {
   savedCount: number;
@@ -65,7 +72,19 @@ export function ProfileView({
   const [beds, setBeds] = useState(2);
   const [baths, setBaths] = useState(2);
   const [sqft, setSqft] = useState("1150");
-  const [justPublished, setJustPublished] = useState(false);
+  const [justPublishedId, setJustPublishedId] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const handleCopyPropertyLink = async (
+    propertyId: string,
+    e?: React.MouseEvent
+  ) => {
+    e?.stopPropagation();
+    const url = buildPropertyShareUrl(propertyId);
+    await copyTextToClipboard(url);
+    setCopiedId(propertyId);
+    setTimeout(() => setCopiedId(null), 1800);
+  };
 
   const handlePublish = (e: React.FormEvent) => {
     e.preventDefault();
@@ -131,12 +150,8 @@ export function ProfileView({
     };
 
     onAddProperty(newProp);
-    setJustPublished(true);
+    setJustPublishedId(newProp.id);
     setTitle("");
-    setTimeout(() => {
-      setJustPublished(false);
-      setSheetOpen(false);
-    }, 1100);
   };
 
   return (
@@ -275,11 +290,18 @@ export function ProfileView({
         ) : (
           <div className="mt-3 space-y-3">
             {userListings.map((prop) => (
-              <button
+              <div
                 key={prop.id}
-                type="button"
                 onClick={() => onSelectProperty(prop)}
-                className="flex w-full items-center gap-3.5 rounded-2xl border border-[#E5E7EB] p-3.5 text-left hover:bg-[#F6F7F9]"
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onSelectProperty(prop);
+                  }
+                }}
+                className="flex w-full cursor-pointer items-center gap-3.5 rounded-2xl border border-[#E5E7EB] p-3.5 text-left hover:bg-[#F6F7F9]"
               >
                 <img
                   src={prop.images[0]}
@@ -294,7 +316,7 @@ export function ProfileView({
                     <MapPin className="h-4 w-4" />
                     {prop.neighborhood}
                   </p>
-                  <div className="mt-0.5 flex items-center gap-2">
+                  <div className="mt-0.5 flex flex-wrap items-center gap-2">
                     <p className="font-price text-[15px] font-bold text-[#0D7A5F]">
                       {prop.listingIntent === "sale"
                         ? formatPrice(prop.salePrice ?? prop.annualPrice * 12)
@@ -305,8 +327,29 @@ export function ProfileView({
                     </span>
                   </div>
                 </div>
-                <ChevronRight className="h-5 w-5 shrink-0 text-[#5E6470]" />
-              </button>
+                <button
+                  type="button"
+                  onClick={(e) => handleCopyPropertyLink(prop.id, e)}
+                  className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl px-3 text-[14px] font-semibold ${
+                    copiedId === prop.id
+                      ? "bg-[#0D7A5F]/10 text-[#0D7A5F]"
+                      : "bg-[#F6F7F9] text-[#111315] hover:bg-[#E5E7EB]"
+                  }`}
+                >
+                  {copiedId === prop.id ? (
+                    <>
+                      <Check className="h-4 w-4" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Link2 className="h-4 w-4" />
+                      Copy Link
+                    </>
+                  )}
+                </button>
+                <ChevronRight className="hidden h-5 w-5 shrink-0 text-[#5E6470] sm:block" />
+              </div>
             ))}
           </div>
         )}
@@ -359,8 +402,8 @@ export function ProfileView({
               </button>
             </div>
 
-            {justPublished ? (
-              <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
+            {justPublishedId ? (
+              <div className="flex flex-col items-center justify-center px-6 py-10 text-center">
                 <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#0D7A5F]/10 text-[#0D7A5F]">
                   <CheckCircle2 className="h-9 w-9" />
                 </div>
@@ -368,8 +411,38 @@ export function ProfileView({
                   Property Published Live
                 </h3>
                 <p className="mt-1.5 text-[16px] text-[#5E6470]">
-                  Your listing is now live on the Explore feed and map.
+                  Share this direct link so anyone can view only this property
+                  and help complete payment.
                 </p>
+                <div className="mt-6 flex w-full flex-col gap-2.5 sm:flex-row">
+                  <button
+                    type="button"
+                    onClick={() => handleCopyPropertyLink(justPublishedId)}
+                    className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-2xl bg-[#0D7A5F] px-5 text-[16px] font-semibold text-[#FFFFFF]"
+                  >
+                    {copiedId === justPublishedId ? (
+                      <>
+                        <Check className="h-5 w-5" />
+                        Link Copied
+                      </>
+                    ) : (
+                      <>
+                        <Link2 className="h-5 w-5" />
+                        Copy Property Link
+                      </>
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setJustPublishedId(null);
+                      setSheetOpen(false);
+                    }}
+                    className="min-h-[52px] flex-1 rounded-2xl bg-[#111315] px-5 text-[16px] font-semibold text-[#FFFFFF]"
+                  >
+                    Done
+                  </button>
+                </div>
               </div>
             ) : (
               <form

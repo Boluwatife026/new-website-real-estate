@@ -3,13 +3,17 @@
 import React, { useState } from "react";
 import {
   BadgeCheck,
+  Check,
   ChevronLeft,
   ChevronRight,
   Heart,
+  Link2,
   MapPin,
 } from "lucide-react";
 import { BillingCycle, Property } from "@/types/property";
 import {
+  buildPropertyShareUrl,
+  copyTextToClipboard,
   formatPrice,
   getPropertyDisplayPrice,
   isCommercialOrLand,
@@ -33,6 +37,15 @@ export function PropertyCard({
   onSelect,
 }: PropertyCardProps) {
   const [imageIndex, setImageIndex] = useState(0);
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  const handleCopyLink = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const url = buildPropertyShareUrl(property.id);
+    await copyTextToClipboard(url);
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 1800);
+  };
 
   const { amount: displayPrice, suffix: priceSuffix } = getPropertyDisplayPrice(
     property,
@@ -191,25 +204,50 @@ export function PropertyCard({
           </span>
         </div>
 
-        <div className="mt-3 flex items-center gap-2 border-t border-[#E5E7EB] pt-3 text-[14px] font-medium text-[#111315]">
-          {isCommercialOrLand(property.type) ? (
-            <span className="truncate">
-              {property.specsSummary ??
-                `${property.type} • ${property.sqft.toLocaleString("en-US")} sqft`}
-            </span>
-          ) : (
-            <>
-              <span>{bedsLabel}</span>
-              <span className="text-[#5E6470]" aria-hidden="true">
-                •
+        <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#E5E7EB] pt-3 text-[14px] font-medium text-[#111315]">
+          <div className="flex min-w-0 items-center gap-2 truncate">
+            {isCommercialOrLand(property.type) ? (
+              <span className="truncate">
+                {property.specsSummary ??
+                  `${property.type} • ${property.sqft.toLocaleString("en-US")} sqft`}
               </span>
-              <span>{bathsLabel}</span>
-              <span className="text-[#5E6470]" aria-hidden="true">
-                •
-              </span>
-              <span>{property.sqft.toLocaleString("en-US")} sqft</span>
-            </>
-          )}
+            ) : (
+              <>
+                <span>{bedsLabel}</span>
+                <span className="text-[#5E6470]" aria-hidden="true">
+                  •
+                </span>
+                <span>{bathsLabel}</span>
+                <span className="text-[#5E6470]" aria-hidden="true">
+                  •
+                </span>
+                <span>{property.sqft.toLocaleString("en-US")} sqft</span>
+              </>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleCopyLink}
+            aria-label={`Copy shareable payment link for ${property.title}`}
+            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl px-3 text-[14px] font-semibold transition-colors ${
+              copiedLink
+                ? "bg-[#0D7A5F]/10 text-[#0D7A5F]"
+                : "bg-[#F6F7F9] text-[#111315] hover:bg-[#E5E7EB]"
+            }`}
+          >
+            {copiedLink ? (
+              <>
+                <Check className="h-4 w-4" />
+                Copied
+              </>
+            ) : (
+              <>
+                <Link2 className="h-4 w-4" />
+                Copy Link
+              </>
+            )}
+          </button>
         </div>
       </div>
     </article>

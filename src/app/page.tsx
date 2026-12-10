@@ -21,7 +21,12 @@ import {
   PropertyCategory,
   ScheduledBooking,
 } from "@/types/property";
-import { INITIAL_PROPERTIES, INITIAL_THREADS } from "@/data/properties";
+import {
+  getStoredUserProperties,
+  INITIAL_PROPERTIES,
+  INITIAL_THREADS,
+  saveUserPropertyToStorage,
+} from "@/data/properties";
 import { PropertyCard } from "@/components/PropertyCard";
 import { PropertyCardSkeleton } from "@/components/PropertyCardSkeleton";
 import { InteractiveMapView } from "@/components/InteractiveMapView";
@@ -88,6 +93,10 @@ export default function KoraMarketplaceApp() {
   const [bookings, setBookings] = useState<ScheduledBooking[]>([]);
 
   useEffect(() => {
+    const stored = getStoredUserProperties();
+    if (stored.length > 0) {
+      setProperties([...stored, ...INITIAL_PROPERTIES]);
+    }
     const timer = setTimeout(() => setIsLoadingFeed(false), 380);
     return () => clearTimeout(timer);
   }, []);
@@ -285,6 +294,7 @@ export default function KoraMarketplaceApp() {
   };
 
   const handleAddProperty = (newProperty: Property) => {
+    saveUserPropertyToStorage(newProperty);
     setProperties((prev) => [newProperty, ...prev]);
   };
 

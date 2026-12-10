@@ -760,3 +760,80 @@ export function getPropertyDisplayPrice(
     ? { amount: property.monthlyPrice, suffix: "/mo" }
     : { amount: property.annualPrice, suffix: "/yr" };
 }
+
+const USER_PROPERTIES_STORAGE_KEY = "kora_user_properties_v1";
+
+export function getStoredUserProperties(): Property[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(USER_PROPERTIES_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as Property[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveUserPropertyToStorage(property: Property): void {
+  if (typeof window === "undefined") return;
+  try {
+    const existing = getStoredUserProperties();
+    const updated = [
+      property,
+      ...existing.filter((item) => item.id !== property.id),
+    ];
+    window.localStorage.setItem(
+      USER_PROPERTIES_STORAGE_KEY,
+      JSON.stringify(updated)
+    );
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function findPropertyById(id: string): Property | null {
+  const fromInitial = INITIAL_PROPERTIES.find((p) => p.id === id);
+  if (fromInitial) return fromInitial;
+  const fromUser = getStoredUserProperties().find((p) => p.id === id);
+  return fromUser ?? null;
+}
+
+export function buildPropertyShareUrl(
+  propertyId: string,
+  beneficiaryName = "Boluwatife"
+): string {
+  const origin =
+    typeof window !== "undefined" ? window.location.origin : "http://localhost:3000";
+  return `${origin}/property/${encodeURIComponent(
+    propertyId
+  )}?for=${encodeURIComponent(beneficiaryName)}`;
+}
+
+export async function copyTextToClipboard(text: string): Promise<boolean> {
+  if (typeof navigator !== "undefined" && navigator.clipboard) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fallback below
+    }
+  }
+  if (typeof document !== "undefined") {
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  return false;
+}
+

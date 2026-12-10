@@ -6,12 +6,15 @@ import {
   BadgeCheck,
   Calendar,
   Car,
+  Check,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Clock,
   Dumbbell,
+  ExternalLink,
   Heart,
+  Link2,
   Lock,
   MapPin,
   MessageSquare,
@@ -32,6 +35,8 @@ import {
   ScheduledBooking,
 } from "@/types/property";
 import {
+  buildPropertyShareUrl,
+  copyTextToClipboard,
   formatPrice,
   getPropertyDisplayPrice,
   isCommercialOrLand,
@@ -109,12 +114,11 @@ export function PropertyDetailSheet({
   );
   const isForSale = property.listingIntent === "sale";
 
-  const handleShare = () => {
+  const handleShare = async () => {
+    const shareUrl = buildPropertyShareUrl(property.id);
+    await copyTextToClipboard(shareUrl);
     setCopiedLink(true);
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(window.location.href).catch(() => {});
-    }
-    setTimeout(() => setCopiedLink(false), 1800);
+    setTimeout(() => setCopiedLink(false), 2000);
   };
 
   const handleSubmitBooking = () => {
@@ -176,11 +180,20 @@ export function PropertyDetailSheet({
                 <button
                   type="button"
                   onClick={handleShare}
-                  aria-label="Share property"
+                  aria-label="Copy property payment link"
                   className="flex h-11 items-center justify-center gap-1.5 rounded-full bg-[#FFFFFF]/95 px-3.5 text-[14px] font-semibold text-[#111315] shadow-md backdrop-blur-sm hover:bg-[#FFFFFF]"
                 >
-                  <Share2 className="h-4 w-4" />
-                  {copiedLink ? "Copied" : "Share"}
+                  {copiedLink ? (
+                    <>
+                      <Check className="h-4 w-4 text-[#0D7A5F]" />
+                      <span className="text-[#0D7A5F]">Link Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Share2 className="h-4 w-4" />
+                      Copy Link
+                    </>
+                  )}
                 </button>
                 <button
                   type="button"
@@ -316,6 +329,49 @@ export function PropertyDetailSheet({
                 </div>
               </div>
             )}
+
+            {/* Share Property-Only Payment Link Card */}
+            <div className="rounded-2xl border border-[#0D7A5F]/25 bg-[#0D7A5F]/5 p-4">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="text-[16px] font-semibold text-[#111315]">
+                    Need someone to help pay?
+                  </p>
+                  <p className="mt-0.5 text-[14px] text-[#5E6470]">
+                    Send a private link showing only this property so they can
+                    review and pay securely.
+                  </p>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleShare}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#111315] px-4 text-[14px] font-semibold text-[#FFFFFF] hover:bg-[#111315]/90"
+                  >
+                    {copiedLink ? (
+                      <>
+                        <Check className="h-4 w-4" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Link2 className="h-4 w-4" />
+                        Copy Pay Link
+                      </>
+                    )}
+                  </button>
+                  <a
+                    href={`/property/${encodeURIComponent(property.id)}?for=Boluwatife`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open standalone property link"
+                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] text-[#111315] hover:bg-[#F6F7F9]"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                </div>
+              </div>
+            </div>
 
             {/* Description */}
             <div>
