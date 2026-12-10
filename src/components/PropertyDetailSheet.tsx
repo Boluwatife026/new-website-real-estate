@@ -16,8 +16,11 @@ import {
   Heart,
   Link2,
   Lock,
+  Mail,
   MapPin,
+  MessageCircle,
   MessageSquare,
+  Phone,
   Share2,
   Shield,
   Sparkles,
@@ -35,7 +38,9 @@ import {
   ScheduledBooking,
 } from "@/types/property";
 import {
+  buildCompanyWhatsAppUrl,
   buildPropertyShareUrl,
+  COMPANY_CONTACT,
   copyTextToClipboard,
   formatPrice,
   getPropertyDisplayPrice,
@@ -440,6 +445,46 @@ export function PropertyDetailSheet({
                   <MessageSquare className="h-4 w-4" />
                   Message
                 </button>
+              </div>
+            </div>
+
+            {/* Company Contact & WhatsApp Desk */}
+            <div className="rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-4 shadow-[0_2px_10px_rgba(17,19,21,0.04)]">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="space-y-1">
+                  <p className="text-[18px] font-bold text-[#111315]">
+                    {COMPANY_CONTACT.name}
+                  </p>
+                  <p className="text-[14px] text-[#5E6470]">
+                    {COMPANY_CONTACT.officeHours}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[14px] font-medium text-[#111315]">
+                    <a
+                      href={COMPANY_CONTACT.phoneHref}
+                      className="inline-flex items-center gap-1.5 hover:text-[#0D7A5F]"
+                    >
+                      <Phone className="h-4 w-4 text-[#0D7A5F]" />
+                      {COMPANY_CONTACT.phoneDisplay}
+                    </a>
+                    <a
+                      href={`mailto:${COMPANY_CONTACT.email}`}
+                      className="inline-flex items-center gap-1.5 hover:text-[#0D7A5F]"
+                    >
+                      <Mail className="h-4 w-4 text-[#0D7A5F]" />
+                      {COMPANY_CONTACT.email}
+                    </a>
+                  </div>
+                </div>
+
+                <a
+                  href={buildCompanyWhatsAppUrl(property)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0D7A5F] px-4 text-[15px] font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0D7A5F]/90"
+                >
+                  <MessageCircle className="h-5 w-5" />
+                  Chat on WhatsApp
+                </a>
               </div>
             </div>
 

@@ -799,6 +799,29 @@ export function findPropertyById(id: string): Property | null {
   return fromUser ?? null;
 }
 
+export const COMPANY_CONTACT = {
+  name: "Kora Lagos Concierge",
+  phoneDisplay: "+234 809 555 0194",
+  phoneHref: "tel:+2348095550194",
+  whatsappNumber: "2348095550194",
+  email: "concierge@koralagos.ng",
+  officeHours: "Mon – Sun, 8:00 AM – 8:00 PM WAT",
+} as const;
+
+export function buildCompanyWhatsAppUrl(property: Property): string {
+  const intent = property.listingIntent === "sale" ? "For Sale" : "For Rent";
+  const priceText =
+    property.listingIntent === "sale"
+      ? formatPrice(property.salePrice ?? property.annualPrice * 12)
+      : `${formatPrice(property.monthlyPrice)}/mo (${formatPrice(
+          property.annualPrice
+        )}/yr)`;
+  const message = `Hello ${COMPANY_CONTACT.name}, I'm interested in "${property.title}" (${intent}) in ${property.neighborhood}, Lagos listed at ${priceText}. Could you share more details or help me proceed?`;
+  return `https://wa.me/${COMPANY_CONTACT.whatsappNumber}?text=${encodeURIComponent(
+    message
+  )}`;
+}
+
 export function buildPropertyShareUrl(
   propertyId: string,
   beneficiaryName = "Boluwatife"

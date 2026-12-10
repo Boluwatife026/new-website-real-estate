@@ -9,10 +9,14 @@ import {
   Heart,
   Link2,
   MapPin,
+  MessageCircle,
+  Phone,
 } from "lucide-react";
 import { BillingCycle, Property } from "@/types/property";
 import {
+  buildCompanyWhatsAppUrl,
   buildPropertyShareUrl,
+  COMPANY_CONTACT,
   copyTextToClipboard,
   formatPrice,
   getPropertyDisplayPrice,
@@ -204,8 +208,8 @@ export function PropertyCard({
           </span>
         </div>
 
-        <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#E5E7EB] pt-3 text-[14px] font-medium text-[#111315]">
-          <div className="flex min-w-0 items-center gap-2 truncate">
+        <div className="mt-3 border-t border-[#E5E7EB] pt-3">
+          <div className="flex min-w-0 items-center gap-2 truncate text-[14px] font-medium text-[#111315]">
             {isCommercialOrLand(property.type) ? (
               <span className="truncate">
                 {property.specsSummary ??
@@ -226,28 +230,54 @@ export function PropertyCard({
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={handleCopyLink}
-            aria-label={`Copy shareable payment link for ${property.title}`}
-            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl px-3 text-[14px] font-semibold transition-colors ${
-              copiedLink
-                ? "bg-[#0D7A5F]/10 text-[#0D7A5F]"
-                : "bg-[#F6F7F9] text-[#111315] hover:bg-[#E5E7EB]"
-            }`}
-          >
-            {copiedLink ? (
-              <>
-                <Check className="h-4 w-4" />
-                Copied
-              </>
-            ) : (
-              <>
-                <Link2 className="h-4 w-4" />
-                Copy Link
-              </>
-            )}
-          </button>
+          {/* Contact Info, Company WhatsApp & Copy Share Link */}
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <a
+              href={buildCompanyWhatsAppUrl(property)}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              aria-label={`Chat on WhatsApp about ${property.title}`}
+              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0D7A5F] px-3 text-[14px] font-semibold text-[#FFFFFF] transition-colors hover:bg-[#0D7A5F]/90"
+            >
+              <MessageCircle className="h-4 w-4 shrink-0" />
+              WhatsApp
+            </a>
+
+            <a
+              href={COMPANY_CONTACT.phoneHref}
+              onClick={(e) => e.stopPropagation()}
+              aria-label={`Call ${COMPANY_CONTACT.phoneDisplay}`}
+              title={COMPANY_CONTACT.phoneDisplay}
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] px-3 text-[14px] font-semibold text-[#111315] transition-colors hover:bg-[#F6F7F9]"
+            >
+              <Phone className="h-4 w-4 shrink-0" />
+              Call
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopyLink}
+              aria-label={`Copy shareable payment link for ${property.title}`}
+              className={`inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl px-3 text-[14px] font-semibold transition-colors ${
+                copiedLink
+                  ? "bg-[#0D7A5F]/10 text-[#0D7A5F]"
+                  : "bg-[#F6F7F9] text-[#111315] hover:bg-[#E5E7EB]"
+              }`}
+            >
+              {copiedLink ? (
+                <>
+                  <Check className="h-4 w-4" />
+                  Copied
+                </>
+              ) : (
+                <>
+                  <Link2 className="h-4 w-4" />
+                  Copy Link
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </div>
     </article>
