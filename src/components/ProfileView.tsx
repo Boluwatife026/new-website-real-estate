@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import {
+  ListingIntent,
   Property,
   PropertyType,
   ScheduledBooking,
@@ -52,10 +53,11 @@ export function ProfileView({
   onSelectProperty,
 }: ProfileViewProps) {
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [listingIntent, setListingIntent] = useState<ListingIntent>("rent");
   const [title, setTitle] = useState("");
   const [type, setType] = useState<PropertyType>("Apartment");
   const [neighborhood, setNeighborhood] = useState(NEIGHBORHOODS[0]);
-  const [monthlyPrice, setMonthlyPrice] = useState("650000");
+  const [priceInput, setPriceInput] = useState("650000");
   const [beds, setBeds] = useState(2);
   const [baths, setBaths] = useState(2);
   const [sqft, setSqft] = useState("1150");
@@ -63,18 +65,23 @@ export function ProfileView({
 
   const handlePublish = (e: React.FormEvent) => {
     e.preventDefault();
-    const numericPrice = Math.max(150000, Number(monthlyPrice) || 650000);
+    const isForSale = listingIntent === "sale";
+    const numericPrice = isForSale
+      ? Math.max(10000000, Number(priceInput) || 150000000)
+      : Math.max(150000, Number(priceInput) || 650000);
     const numericSqft = Math.max(300, Number(sqft) || 1100);
 
     const newProp: Property = {
       id: `kora-user-${Date.now()}`,
       title: title.trim() || `${neighborhood} Modern ${type}`,
       type,
+      listingIntent,
       neighborhood,
       city: "Lagos, Nigeria",
       address: `${Math.floor(10 + Math.random() * 80)} Central Avenue, ${neighborhood}`,
-      monthlyPrice: numericPrice,
-      annualPrice: Math.round(numericPrice * 11),
+      monthlyPrice: isForSale ? Math.round(numericPrice / 150) : numericPrice,
+      annualPrice: isForSale ? Math.round(numericPrice / 14) : Math.round(numericPrice * 11),
+      salePrice: isForSale ? numericPrice : undefined,
       beds: type === "Studio" ? 0 : beds,
       baths,
       sqft: numericSqft,
@@ -278,9 +285,16 @@ export function ProfileView({
                     <MapPin className="h-4 w-4" />
                     {prop.neighborhood}
                   </p>
-                  <p className="mt-0.5 font-price text-[15px] font-bold text-[#0D7A5F]">
-                    {formatPrice(prop.monthlyPrice)}/mo
-                  </p>
+                  <div className="mt-0.5 flex items-center gap-2">
+                    <p className="font-price text-[15px] font-bold text-[#0D7A5F]">
+                      {prop.listingIntent === "sale"
+                        ? formatPrice(prop.salePrice ?? prop.annualPrice * 12)
+                        : `${formatPrice(prop.monthlyPrice)}/mo`}
+                    </p>
+                    <span className="rounded-full bg-[#F6F7F9] px-2.5 py-0.5 text-[14px] font-semibold text-[#111315]">
+                      {prop.listingIntent === "sale" ? "For Sale" : "For Rent"}
+                    </span>
+                  </div>
                 </div>
                 <ChevronRight className="h-5 w-5 shrink-0 text-[#5E6470]" />
               </button>
@@ -355,6 +369,38 @@ export function ProfileView({
               >
                 <div>
                   <label className="block text-[15px] font-semibold text-[#111315]">
+                    Listing Purpose
+                  </label>
+                  <div className="mt-2.5 grid grid-cols-2 gap-2.5 rounded-2xl bg-[#F6F7F9] p-1.5">
+                    {(
+                      [
+                        { value: "rent", label: "For Rent" },
+                        { value: "sale", label: "For Sale" },
+                      ] as const
+                    ).map((opt) => (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => {
+                          setListingIntent(opt.value);
+                          setPriceInput(
+                            opt.value === "sale" ? "150000000" : "650000"
+                          );
+                        }}
+                        className={`min-h-[44px] rounded-xl text-[15px] font-semibold transition-all ${
+                          listingIntent === opt.value
+                            ? "bg-[#111315] text-[#FFFFFF] shadow-sm"
+                            : "text-[#5E6470] hover:text-[#111315]"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[15px] font-semibold text-[#111315]">
                     Property Type
                   </label>
                   <div className="mt-2.5 flex flex-wrap gap-2">
@@ -420,15 +466,17 @@ export function ProfileView({
                       htmlFor="prop-price"
                       className="block text-[15px] font-semibold text-[#111315]"
                     >
-                      Monthly Rent (₦)
+                      {listingIntent === "sale"
+                        ? "Sale Price (₦)"
+                        : "Monthly Rent (₦)"}
                     </label>
                     <input
                       id="prop-price"
                       type="number"
-                      min={150000}
-                      step={50000}
-                      value={monthlyPrice}
-                      onChange={(e) => setMonthlyPrice(e.target.value)}
+                      min={listingIntent === "sale" ? 10000000 : 150000}
+                      step={listingIntent === "sale" ? 5000000 : 50000}
+                      value={priceInput}
+                      onChange={(e) => setPriceInput(e.target.value)}
                       className="mt-2 min-h-[48px] w-full rounded-2xl border border-[#E5E7EB] bg-[#F6F7F9] px-4 font-price text-[16px] font-semibold text-[#111315] focus:border-[#111315] focus:bg-[#FFFFFF] focus:outline-none"
                     />
                   </div>

@@ -41,6 +41,7 @@ const CATEGORIES: PropertyCategory[] = [
 ];
 
 const DEFAULT_FILTERS: FilterState = {
+  listingIntent: "all",
   minPrice: 200000,
   maxPrice: 3000000,
   beds: null,
@@ -96,6 +97,7 @@ export default function KoraMarketplaceApp() {
 
   const activeFilterCount = useMemo(() => {
     let count = 0;
+    if (filters.listingIntent !== "all") count++;
     if (filters.minPrice > DEFAULT_FILTERS.minPrice) count++;
     if (filters.maxPrice < DEFAULT_FILTERS.maxPrice) count++;
     if (filters.beds !== null) count++;
@@ -109,12 +111,21 @@ export default function KoraMarketplaceApp() {
 
     return properties.filter((p) => {
       if (q) {
+        const intentLabel = p.listingIntent === "sale" ? "for sale buy" : "for rent";
         const matchText =
           p.title.toLowerCase().includes(q) ||
           p.neighborhood.toLowerCase().includes(q) ||
           p.city.toLowerCase().includes(q) ||
-          p.type.toLowerCase().includes(q);
+          p.type.toLowerCase().includes(q) ||
+          intentLabel.includes(q);
         if (!matchText) return false;
+      }
+
+      if (
+        filters.listingIntent !== "all" &&
+        p.listingIntent !== filters.listingIntent
+      ) {
+        return false;
       }
 
       if (selectedCategory === "Apartments" && p.type !== "Apartment")
@@ -125,8 +136,12 @@ export default function KoraMarketplaceApp() {
         return false;
       if (selectedCategory === "Verified" && !p.verified) return false;
 
-      if (p.monthlyPrice < filters.minPrice || p.monthlyPrice > filters.maxPrice)
+      if (
+        p.listingIntent === "rent" &&
+        (p.monthlyPrice < filters.minPrice || p.monthlyPrice > filters.maxPrice)
+      ) {
         return false;
+      }
 
       if (filters.beds !== null) {
         if (filters.beds === 4) {
@@ -175,7 +190,10 @@ export default function KoraMarketplaceApp() {
         propertyId: property.id,
         propertyTitle: property.title,
         propertyImage: property.images[0],
-        propertyPrice: property.monthlyPrice,
+        propertyPrice:
+          property.listingIntent === "sale"
+            ? (property.salePrice ?? property.annualPrice * 12)
+            : property.monthlyPrice,
         landlord: property.landlord,
         unreadCount: 0,
         messages: [
@@ -410,8 +428,39 @@ export default function KoraMarketplaceApp() {
                   </button>
                 </div>
 
-                {/* Horizontal Scrollable Category Pills */}
+                {/* Horizontal Scrollable Category Pills + Quick Rent/Sale Toggle */}
                 <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                  <div className="inline-flex shrink-0 rounded-full border border-[#E5E7EB] bg-[#FFFFFF] p-1">
+                    {(
+                      [
+                        { value: "all", label: "All" },
+                        { value: "rent", label: "For Rent" },
+                        { value: "sale", label: "For Sale" },
+                      ] as const
+                    ).map((opt) => {
+                      const active = filters.listingIntent === opt.value;
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          onClick={() =>
+                            setFilters((prev) => ({
+                              ...prev,
+                              listingIntent: opt.value,
+                            }))
+                          }
+                          className={`min-h-[36px] rounded-full px-3.5 text-[14px] font-semibold transition-all ${
+                            active
+                              ? "bg-[#0D7A5F] text-[#FFFFFF] shadow-sm"
+                              : "text-[#5E6470] hover:text-[#111315]"
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+
                   {CATEGORIES.map((category) => {
                     const isSelected = selectedCategory === category;
                     const isVerifiedPill = category === "Verified";
@@ -453,9 +502,13 @@ export default function KoraMarketplaceApp() {
               >
                 <div className="mb-4 flex items-baseline justify-between gap-3">
                   <h1 className="text-[22px] font-bold tracking-[-0.02em] text-[#111315] sm:text-[24px]">
-                    {selectedCategory === "All"
-                      ? "Available Rentals in Lagos"
-                      : `${selectedCategory} in Lagos`}
+                    {filters.listingIntent === "sale"
+                      ? "Homes for Sale in Lagos"
+                      : filters.listingIntent === "rent"
+                        ? "Homes for Rent in Lagos"
+                        : selectedCategory === "All"
+                          ? "Homes in Lagos"
+                          : `${selectedCategory} in Lagos`}
                   </h1>
                   <p className="text-[14px] font-semibold text-[#5E6470]">
                     {filteredProperties.length}{" "}

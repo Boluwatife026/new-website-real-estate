@@ -8,6 +8,8 @@ export type PropertyCategory =
 
 export type PropertyType = "Apartment" | "Duplex" | "Studio" | "Short-Let";
 
+export type ListingIntent = "rent" | "sale";
+
 export type BillingCycle = "monthly" | "annual";
 
 export type AppTab = "explore" | "saved" | "messages" | "profile";
@@ -42,11 +44,13 @@ export interface Property {
   id: string;
   title: string;
   type: PropertyType;
+  listingIntent: ListingIntent;
   neighborhood: string;
   city: string;
   address: string;
   monthlyPrice: number;
   annualPrice: number;
+  salePrice?: number;
   beds: number;
   baths: number;
   sqft: number;
@@ -65,6 +69,7 @@ export interface Property {
 }
 
 export interface FilterState {
+  listingIntent: "all" | ListingIntent;
   minPrice: number;
   maxPrice: number;
   beds: number | null; // null = Any, 0 = Studio, 1..4
@@ -97,7 +102,7 @@ export interface ScheduledBooking {
   propertyTitle: string;
   propertyImage: string;
   neighborhood: string;
-  type: "In-Person Inspection" | "Video Tour" | "Instant Rent";
+  type: "In-Person Inspection" | "Video Tour" | "Instant Rent" | "Make Offer";
   date: string;
   time: string;
   price: number;

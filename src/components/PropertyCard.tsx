@@ -9,7 +9,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { BillingCycle, Property } from "@/types/property";
-import { formatPrice } from "@/data/properties";
+import { formatPrice, getPropertyDisplayPrice } from "@/data/properties";
 
 interface PropertyCardProps {
   property: Property;
@@ -30,9 +30,11 @@ export function PropertyCard({
 }: PropertyCardProps) {
   const [imageIndex, setImageIndex] = useState(0);
 
-  const displayPrice =
-    billingCycle === "monthly" ? property.monthlyPrice : property.annualPrice;
-  const priceSuffix = billingCycle === "monthly" ? "/mo" : "/yr";
+  const { amount: displayPrice, suffix: priceSuffix } = getPropertyDisplayPrice(
+    property,
+    billingCycle
+  );
+  const isForSale = property.listingIntent === "sale";
 
   const handlePrev = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -82,18 +84,24 @@ export function PropertyCard({
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
 
-        {/* Top row: Verified badge & Save button */}
+        {/* Top row: For Sale / For Rent, Verified badge & Save button */}
         <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
+            <span
+              className={`inline-flex items-center rounded-full px-3 py-1 text-[14px] font-bold shadow-sm ${
+                isForSale
+                  ? "bg-[#111315] text-[#FFFFFF]"
+                  : "bg-[#FFFFFF]/95 text-[#111315] backdrop-blur-sm"
+              }`}
+            >
+              {isForSale ? "For Sale" : "For Rent"}
+            </span>
             {property.verified && (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0D7A5F] px-3 py-1 text-[14px] font-semibold text-[#FFFFFF] shadow-sm">
                 <BadgeCheck className="h-4 w-4 shrink-0" />
                 Verified
               </span>
             )}
-            <span className="inline-flex items-center rounded-full bg-[#FFFFFF]/95 px-3 py-1 text-[14px] font-medium text-[#111315] shadow-sm backdrop-blur-sm">
-              {property.type}
-            </span>
           </div>
 
           <button
@@ -157,9 +165,11 @@ export function PropertyCard({
         <div className="flex items-baseline justify-between gap-3">
           <p className="font-price text-[20px] font-bold tracking-tight text-[#111315]">
             {formatPrice(displayPrice)}
-            <span className="font-sans text-[14px] font-medium text-[#5E6470]">
-              {priceSuffix}
-            </span>
+            {priceSuffix && (
+              <span className="font-sans text-[14px] font-medium text-[#5E6470]">
+                {priceSuffix}
+              </span>
+            )}
           </p>
           <span className="text-[14px] font-medium text-[#0D7A5F]">
             {property.availableFrom}

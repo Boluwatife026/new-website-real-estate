@@ -10,7 +10,11 @@ import {
   X,
 } from "lucide-react";
 import { BillingCycle, Property } from "@/types/property";
-import { formatCompactPrice, formatPrice } from "@/data/properties";
+import {
+  formatCompactPrice,
+  formatPrice,
+  getPropertyDisplayPrice,
+} from "@/data/properties";
 
 interface InteractiveMapViewProps {
   properties: Property[];
@@ -118,11 +122,8 @@ export function InteractiveMapView({
         {/* Interactive Price Pins */}
         {properties.map((property) => {
           const isActive = property.id === selectedPropertyId;
-          const pinPrice = formatCompactPrice(
-            billingCycle === "monthly"
-              ? property.monthlyPrice
-              : property.annualPrice
-          );
+          const { amount } = getPropertyDisplayPrice(property, billingCycle);
+          const pinPrice = formatCompactPrice(amount);
 
           return (
             <button
@@ -208,16 +209,34 @@ export function InteractiveMapView({
 
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
-                <p className="font-price text-[18px] font-bold text-[#111315]">
-                  {formatPrice(
-                    billingCycle === "monthly"
-                      ? activeProperty.monthlyPrice
-                      : activeProperty.annualPrice
-                  )}
-                  <span className="font-sans text-[14px] font-medium text-[#5E6470]">
-                    {billingCycle === "monthly" ? "/mo" : "/yr"}
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="font-price text-[18px] font-bold text-[#111315]">
+                    {formatPrice(
+                      getPropertyDisplayPrice(activeProperty, billingCycle)
+                        .amount
+                    )}
+                    {getPropertyDisplayPrice(activeProperty, billingCycle)
+                      .suffix && (
+                      <span className="font-sans text-[14px] font-medium text-[#5E6470]">
+                        {
+                          getPropertyDisplayPrice(activeProperty, billingCycle)
+                            .suffix
+                        }
+                      </span>
+                    )}
+                  </p>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-[14px] font-semibold ${
+                      activeProperty.listingIntent === "sale"
+                        ? "bg-[#111315] text-[#FFFFFF]"
+                        : "bg-[#F6F7F9] text-[#111315]"
+                    }`}
+                  >
+                    {activeProperty.listingIntent === "sale"
+                      ? "For Sale"
+                      : "For Rent"}
                   </span>
-                </p>
+                </div>
 
                 <div className="flex items-center gap-1">
                   <button

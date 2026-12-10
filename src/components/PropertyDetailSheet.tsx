@@ -31,7 +31,7 @@ import {
   Property,
   ScheduledBooking,
 } from "@/types/property";
-import { formatPrice } from "@/data/properties";
+import { formatPrice, getPropertyDisplayPrice } from "@/data/properties";
 
 interface PropertyDetailSheetProps {
   property: Property | null;
@@ -99,9 +99,11 @@ export function PropertyDetailSheet({
 
   if (!property) return null;
 
-  const displayPrice =
-    billingCycle === "monthly" ? property.monthlyPrice : property.annualPrice;
-  const suffix = billingCycle === "monthly" ? "/mo" : "/yr";
+  const { amount: displayPrice, suffix } = getPropertyDisplayPrice(
+    property,
+    billingCycle
+  );
+  const isForSale = property.listingIntent === "sale";
 
   const handleShare = () => {
     setCopiedLink(true);
@@ -121,7 +123,7 @@ export function PropertyDetailSheet({
       type: bookingType,
       date: selectedDate,
       time: selectedTime,
-      price: property.monthlyPrice,
+      price: displayPrice,
       status: "Confirmed",
     };
     onConfirmBooking(newBooking);
@@ -233,6 +235,15 @@ export function PropertyDetailSheet({
             {/* Title & Badges */}
             <div>
               <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={`inline-flex items-center rounded-full px-3 py-1 text-[14px] font-bold ${
+                    isForSale
+                      ? "bg-[#111315] text-[#FFFFFF]"
+                      : "border border-[#E5E7EB] bg-[#F6F7F9] text-[#111315]"
+                  }`}
+                >
+                  {isForSale ? "For Sale" : "For Rent"}
+                </span>
                 {property.verified && (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0D7A5F] px-3 py-1 text-[14px] font-semibold text-[#FFFFFF]">
                     <BadgeCheck className="h-4 w-4" />
@@ -412,12 +423,14 @@ export function PropertyDetailSheet({
           <div>
             <p className="font-price text-[20px] font-bold text-[#111315] sm:text-[22px]">
               {formatPrice(displayPrice)}
-              <span className="font-sans text-[14px] font-medium text-[#5E6470]">
-                {suffix}
-              </span>
+              {suffix && (
+                <span className="font-sans text-[14px] font-medium text-[#5E6470]">
+                  {suffix}
+                </span>
+              )}
             </p>
             <p className="text-[14px] font-medium text-[#0D7A5F]">
-              Zero hidden fees
+              {isForSale ? "Outright purchase • Verified title" : "Zero hidden fees"}
             </p>
           </div>
 
@@ -425,11 +438,12 @@ export function PropertyDetailSheet({
             type="button"
             onClick={() => {
               setBookingSuccess(false);
+              setBookingType("In-Person Inspection");
               setBookingOpen(true);
             }}
             className="min-h-[52px] rounded-2xl bg-[#111315] px-5 text-[16px] font-semibold text-[#FFFFFF] shadow-sm transition-transform active:scale-[0.98] hover:bg-[#111315]/90 sm:px-7"
           >
-            Book Inspection / Rent
+            {isForSale ? "Book Inspection / Offer" : "Book Inspection / Rent"}
           </button>
         </div>
 
@@ -489,12 +503,17 @@ export function PropertyDetailSheet({
 
                   {/* Option Type Pills */}
                   <div className="grid grid-cols-3 gap-2">
-                    {(
-                      [
-                        "In-Person Inspection",
-                        "Video Tour",
-                        "Instant Rent",
-                      ] as const
+                    {(isForSale
+                      ? ([
+                          "In-Person Inspection",
+                          "Video Tour",
+                          "Make Offer",
+                        ] as const)
+                      : ([
+                          "In-Person Inspection",
+                          "Video Tour",
+                          "Instant Rent",
+                        ] as const)
                     ).map((opt) => {
                       const active = bookingType === opt;
                       return (

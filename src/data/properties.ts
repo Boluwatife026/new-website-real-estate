@@ -1,10 +1,11 @@
-import { ChatThread, Property } from "@/types/property";
+import { BillingCycle, ChatThread, Property } from "@/types/property";
 
 export const INITIAL_PROPERTIES: Property[] = [
   {
     id: "kora-101",
     title: "The Mercer Glass Residence",
     type: "Apartment",
+    listingIntent: "rent",
     neighborhood: "Victoria Island",
     city: "Lagos, Nigeria",
     address: "14 Adeola Odeku Street, Victoria Island",
@@ -51,23 +52,25 @@ export const INITIAL_PROPERTIES: Property[] = [
     id: "kora-102",
     title: "Bourdillon Courtyard Duplex",
     type: "Duplex",
+    listingIntent: "sale",
     neighborhood: "Ikoyi",
     city: "Lagos, Nigeria",
     address: "8 Glover Close, Old Ikoyi",
     monthlyPrice: 2500000,
     annualPrice: 28000000,
+    salePrice: 380000000,
     beds: 4,
     baths: 4,
     sqft: 2850,
     verified: true,
-    availableFrom: "Available Now",
+    availableFrom: "C of O Verified",
     images: [
       "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
     ],
     description:
-      "Minimalist double-height 4-bedroom terrace duplex with BQ in serene Old Ikoyi. Includes a private plunge pool, dedicated study, solar-inverter hybrid power, and private two-car driveway.",
+      "Minimalist double-height 4-bedroom terrace duplex with BQ for outright purchase in Old Ikoyi. Comes with Governor's Consent, private plunge pool, dedicated study, solar-inverter hybrid power, and two-car driveway.",
     amenities: [
       { id: "a1", label: "Private Pool", icon: "waves" },
       { id: "a2", label: "24/7 Power", icon: "zap" },
@@ -97,6 +100,7 @@ export const INITIAL_PROPERTIES: Property[] = [
     id: "kora-103",
     title: "Admiralty Loft Studio",
     type: "Studio",
+    listingIntent: "rent",
     neighborhood: "Lekki Phase 1",
     city: "Lagos, Nigeria",
     address: "22 Admiralty Way, Lekki Phase 1",
@@ -143,6 +147,7 @@ export const INITIAL_PROPERTIES: Property[] = [
     id: "kora-104",
     title: "Akin Adesola Executive Short-Let",
     type: "Short-Let",
+    listingIntent: "rent",
     neighborhood: "Victoria Island",
     city: "Lagos, Nigeria",
     address: "41 Akin Adesola Street, Victoria Island",
@@ -189,6 +194,7 @@ export const INITIAL_PROPERTIES: Property[] = [
     id: "kora-105",
     title: "The Veranda 3-Bed Flat",
     type: "Apartment",
+    listingIntent: "rent",
     neighborhood: "Yaba",
     city: "Lagos, Nigeria",
     address: "11 Herbert Macaulay Way, Yaba",
@@ -235,23 +241,25 @@ export const INITIAL_PROPERTIES: Property[] = [
     id: "kora-106",
     title: "Parkview Contemporary Duplex",
     type: "Duplex",
+    listingIntent: "sale",
     neighborhood: "Ikoyi",
     city: "Lagos, Nigeria",
     address: "19 Gerard Road, Parkview Estate, Ikoyi",
     monthlyPrice: 1850000,
     annualPrice: 20000000,
+    salePrice: 285000000,
     beds: 3,
     baths: 3,
     sqft: 2240,
     verified: true,
-    availableFrom: "Available Now",
+    availableFrom: "Governor's Consent",
     images: [
       "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=1200&q=80",
     ],
     description:
-      "Clean-lined 3-bedroom semi-detached duplex in prestigious Parkview Estate, Ikoyi. Offers double-volume living area, treated borehole water, 24/7 estate patrol, and private courtyard.",
+      "Clean-lined 3-bedroom semi-detached duplex for sale in prestigious Parkview Estate, Ikoyi. Offers double-volume living area, treated borehole water, 24/7 estate patrol, and private courtyard.",
     amenities: [
       { id: "a1", label: "Fiber Internet", icon: "wifi" },
       { id: "a2", label: "24/7 Power", icon: "zap" },
@@ -281,6 +289,7 @@ export const INITIAL_PROPERTIES: Property[] = [
     id: "kora-107",
     title: "Freedom Way Minimalist 2-Bed",
     type: "Apartment",
+    listingIntent: "rent",
     neighborhood: "Lekki Phase 1",
     city: "Lagos, Nigeria",
     address: "7 Freedom Way, Lekki Phase 1",
@@ -327,6 +336,7 @@ export const INITIAL_PROPERTIES: Property[] = [
     id: "kora-108",
     title: "Isaac John Garden Short-Let",
     type: "Short-Let",
+    listingIntent: "rent",
     neighborhood: "Ikeja GRA",
     city: "Lagos, Nigeria",
     address: "16 Isaac John Street, Ikeja GRA",
@@ -369,6 +379,54 @@ export const INITIAL_PROPERTIES: Property[] = [
       { name: "GRA Park & Cafe", distance: "2 min walk" },
     ],
   },
+  {
+    id: "kora-109",
+    title: "Lekki Palms 4-Bed Smart Terrace",
+    type: "Duplex",
+    listingIntent: "sale",
+    neighborhood: "Lekki Phase 1",
+    city: "Lagos, Nigeria",
+    address: "31 Fola Osibo Road, Lekki Phase 1",
+    monthlyPrice: 1400000,
+    annualPrice: 15500000,
+    salePrice: 165000000,
+    beds: 4,
+    baths: 4,
+    sqft: 2450,
+    verified: true,
+    availableFrom: "Ready for Transfer",
+    images: [
+      "https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80",
+    ],
+    description:
+      "Brand-new 4-bedroom smart terrace duplex for sale in Lekki Phase 1 with verified title documents, cinema lounge, fitted Bosch kitchen, solar inverter system, and stamped concrete compound.",
+    amenities: [
+      { id: "a1", label: "Fiber Internet", icon: "wifi" },
+      { id: "a2", label: "Solar & Power", icon: "zap" },
+      { id: "a3", label: "Gated Estate", icon: "shield" },
+      { id: "a4", label: "3-Car Parking", icon: "car" },
+      { id: "a5", label: "Smart Lock", icon: "lock" },
+      { id: "a6", label: "Residents Gym", icon: "dumbbell" },
+    ],
+    landlord: {
+      id: "l-3",
+      name: "Chinedu Eze",
+      avatar:
+        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+      verified: true,
+      responseTime: "Replies in ~5 mins",
+      listingsCount: 5,
+      memberSince: "2023",
+    },
+    coordinates: { x: 77, y: 74 },
+    nearbyPlaces: [
+      { name: "Admiralty Way", distance: "3 min drive" },
+      { name: "Lekki-Ikoyi Link Bridge", distance: "5 min drive" },
+      { name: "Circle Mall", distance: "9 min drive" },
+    ],
+  },
 ];
 
 export const INITIAL_THREADS: ChatThread[] = [
@@ -402,20 +460,20 @@ export const INITIAL_THREADS: ChatThread[] = [
     propertyTitle: "Bourdillon Courtyard Duplex",
     propertyImage:
       "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=400&q=80",
-    propertyPrice: 2500000,
+    propertyPrice: 380000000,
     landlord: INITIAL_PROPERTIES[1].landlord,
     unreadCount: 0,
     messages: [
       {
         id: "m-3",
         sender: "user",
-        text: "Does the annual rent in Old Ikoyi include estate service charge and power?",
+        text: "Hi Amara, are the title documents (Governor's Consent / C of O) ready for verification on the Old Ikoyi duplex?",
         timestamp: "Yesterday",
       },
       {
         id: "m-4",
         sender: "landlord",
-        text: "Estate security, waste disposal, and treated water are included. Power is on Band A + estate generator with transparent smart prepaid metering.",
+        text: "Yes, full Governor's Consent and survey plan are verified and ready for your legal team to inspect during viewing.",
         timestamp: "Yesterday",
       },
     ],
@@ -429,10 +487,25 @@ export function formatPrice(amount: number): string {
 export function formatCompactPrice(amount: number): string {
   if (amount >= 1_000_000) {
     const millions = amount / 1_000_000;
-    return `₦${Number(millions.toFixed(2))}M`;
+    return `₦${Number(millions.toFixed(millions >= 10 ? 0 : 2))}M`;
   }
   if (amount >= 1_000) {
     return `₦${Math.round(amount / 1_000)}k`;
   }
   return `₦${amount}`;
+}
+
+export function getPropertyDisplayPrice(
+  property: Property,
+  billingCycle: BillingCycle
+): { amount: number; suffix: string } {
+  if (property.listingIntent === "sale") {
+    return {
+      amount: property.salePrice ?? property.annualPrice * 12,
+      suffix: "",
+    };
+  }
+  return billingCycle === "monthly"
+    ? { amount: property.monthlyPrice, suffix: "/mo" }
+    : { amount: property.annualPrice, suffix: "/yr" };
 }

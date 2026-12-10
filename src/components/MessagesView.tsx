@@ -150,7 +150,8 @@ export function MessagesView({
                   <p className="truncate text-[14px] text-[#5E6470]">
                     {activeThread.propertyTitle} •{" "}
                     <span className="font-price font-semibold text-[#111315]">
-                      {formatPrice(activeThread.propertyPrice)}/mo
+                      {formatPrice(activeThread.propertyPrice)}
+                      {activeThread.propertyPrice >= 50000000 ? " (For Sale)" : "/mo"}
                     </span>
                   </p>
                 </div>

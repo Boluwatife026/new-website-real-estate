@@ -84,31 +84,69 @@ export function FilterBottomSheet({
 
         {/* Scrollable Filter Controls */}
         <div className="flex-1 space-y-6 overflow-y-auto px-5 py-6">
-          {/* Billing Cycle */}
+          {/* Listing Intent (All / For Rent / For Sale) */}
           <div>
             <p className="text-[16px] font-semibold text-[#111315]">
-              Payment Cycle
+              Listing Type
             </p>
-            <div className="mt-3 grid grid-cols-2 gap-2.5 rounded-2xl bg-[#F6F7F9] p-1.5">
-              {(["monthly", "annual"] as const).map((cycle) => {
-                const active = filters.billingCycle === cycle;
+            <div className="mt-3 grid grid-cols-3 gap-2 rounded-2xl bg-[#F6F7F9] p-1.5">
+              {(
+                [
+                  { value: "all", label: "All" },
+                  { value: "rent", label: "For Rent" },
+                  { value: "sale", label: "For Sale" },
+                ] as const
+              ).map((opt) => {
+                const active = filters.listingIntent === opt.value;
                 return (
                   <button
-                    key={cycle}
+                    key={opt.value}
                     type="button"
-                    onClick={() => onChange({ ...filters, billingCycle: cycle })}
-                    className={`min-h-[44px] rounded-xl text-[15px] font-semibold capitalize transition-all ${
+                    onClick={() =>
+                      onChange({ ...filters, listingIntent: opt.value })
+                    }
+                    className={`min-h-[44px] rounded-xl text-[15px] font-semibold transition-all ${
                       active
                         ? "bg-[#111315] text-[#FFFFFF] shadow-sm"
                         : "text-[#5E6470] hover:text-[#111315]"
                     }`}
                   >
-                    {cycle} Rent
+                    {opt.label}
                   </button>
                 );
               })}
             </div>
           </div>
+
+          {/* Billing Cycle */}
+          {filters.listingIntent !== "sale" && (
+            <div>
+              <p className="text-[16px] font-semibold text-[#111315]">
+                Rent Payment Cycle
+              </p>
+              <div className="mt-3 grid grid-cols-2 gap-2.5 rounded-2xl bg-[#F6F7F9] p-1.5">
+                {(["monthly", "annual"] as const).map((cycle) => {
+                  const active = filters.billingCycle === cycle;
+                  return (
+                    <button
+                      key={cycle}
+                      type="button"
+                      onClick={() =>
+                        onChange({ ...filters, billingCycle: cycle })
+                      }
+                      className={`min-h-[44px] rounded-xl text-[15px] font-semibold capitalize transition-all ${
+                        active
+                          ? "bg-[#111315] text-[#FFFFFF] shadow-sm"
+                          : "text-[#5E6470] hover:text-[#111315]"
+                      }`}
+                    >
+                      {cycle} Rent
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           {/* Price Range Sliders */}
           <div>
