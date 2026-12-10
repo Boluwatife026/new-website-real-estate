@@ -18,12 +18,14 @@ import {
   ListingIntent,
   Property,
   PropertyType,
+  RentPeriod,
   ScheduledBooking,
 } from "@/types/property";
 import {
   buildPropertyShareUrl,
   copyTextToClipboard,
   formatPrice,
+  getPropertyDisplayPrice,
   isCommercialOrLand,
 } from "@/data/properties";
 
@@ -65,10 +67,11 @@ export function ProfileView({
 }: ProfileViewProps) {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [listingIntent, setListingIntent] = useState<ListingIntent>("rent");
+  const [rentPeriod, setRentPeriod] = useState<RentPeriod>("yearly");
   const [title, setTitle] = useState("");
   const [type, setType] = useState<PropertyType>("Apartment");
   const [neighborhood, setNeighborhood] = useState(NEIGHBORHOODS[0]);
-  const [priceInput, setPriceInput] = useState("650000");
+  const [priceInput, setPriceInput] = useState("7000000");
   const [beds, setBeds] = useState(2);
   const [baths, setBaths] = useState(2);
   const [sqft, setSqft] = useState("1150");
@@ -91,19 +94,32 @@ export function ProfileView({
     const isForSale = listingIntent === "sale";
     const numericPrice = isForSale
       ? Math.max(10000000, Number(priceInput) || 150000000)
-      : Math.max(150000, Number(priceInput) || 650000);
+      : Math.max(20000, Number(priceInput) || 7000000);
     const numericSqft = Math.max(300, Number(sqft) || 1100);
+
+    const derivedAnnual = isForSale
+      ? Math.round(numericPrice / 14)
+      : rentPeriod === "yearly"
+        ? numericPrice
+        : rentPeriod === "daily"
+          ? numericPrice * 240
+          : numericPrice * 1200;
+
+    const derivedMonthly = Math.round(derivedAnnual / 11);
 
     const newProp: Property = {
       id: `kora-user-${Date.now()}`,
       title: title.trim() || `${neighborhood} Modern ${type}`,
       type,
       listingIntent,
+      rentPeriod: isForSale ? undefined : rentPeriod,
       neighborhood,
       city: "Lagos, Nigeria",
       address: `${Math.floor(10 + Math.random() * 80)} Central Avenue, ${neighborhood}`,
-      monthlyPrice: isForSale ? Math.round(numericPrice / 150) : numericPrice,
-      annualPrice: isForSale ? Math.round(numericPrice / 14) : Math.round(numericPrice * 11),
+      monthlyPrice: derivedMonthly,
+      annualPrice: derivedAnnual,
+      dailyPrice: !isForSale && rentPeriod === "daily" ? numericPrice : undefined,
+      hourlyPrice: !isForSale && rentPeriod === "hourly" ? numericPrice : undefined,
       salePrice: isForSale ? numericPrice : undefined,
       beds: type === "Studio" || isCommercialOrLand(type) ? 0 : beds,
       baths: isCommercialOrLand(type) ? 1 : baths,
@@ -318,12 +334,15 @@ export function ProfileView({
                   </p>
                   <div className="mt-0.5 flex flex-wrap items-center gap-2">
                     <p className="font-price text-[15px] font-bold text-[#0D7A5F]">
-                      {prop.listingIntent === "sale"
-                        ? formatPrice(prop.salePrice ?? prop.annualPrice * 12)
-                        : `${formatPrice(prop.monthlyPrice)}/mo`}
+                      {formatPrice(getPropertyDisplayPrice(prop, "all").amount)}
+                      {getPropertyDisplayPrice(prop, "all").suffix}
                     </p>
                     <span className="rounded-full bg-[#F6F7F9] px-2.5 py-0.5 text-[14px] font-semibold text-[#111315]">
-                      {prop.listingIntent === "sale" ? "For Sale" : "For Rent"}
+                      {prop.listingIntent === "sale"
+                        ? "For Sale"
+                        : `For Rent • ${
+                            getPropertyDisplayPrice(prop, "all").periodLabel
+                          }`}
                     </span>
                   </div>
                 </div>
@@ -466,7 +485,13 @@ export function ProfileView({
                         onClick={() => {
                           setListingIntent(opt.value);
                           setPriceInput(
-                            opt.value === "sale" ? "150000000" : "650000"
+                            opt.value === "sale"
+                              ? "150000000"
+                              : rentPeriod === "yearly"
+                                ? "7000000"
+                                : rentPeriod === "daily"
+                                  ? "120000"
+                                  : "150000"
                           );
                         }}
                         className={`min-h-[44px] rounded-xl text-[15px] font-semibold transition-all ${
@@ -480,6 +505,39 @@ export function ProfileView({
                     ))}
                   </div>
                 </div>
+
+                {listingIntent === "rent" && (
+                  <div>
+                    <label className="block text-[15px] font-semibold text-[#111315]">
+                      Rent Duration
+                    </label>
+                    <div className="mt-2.5 grid grid-cols-3 gap-2 rounded-2xl bg-[#F6F7F9] p-1.5">
+                      {(
+                        [
+                          { value: "yearly", label: "Yearly", def: "7000000" },
+                          { value: "daily", label: "Daily", def: "120000" },
+                          { value: "hourly", label: "Per Hour", def: "150000" },
+                        ] as const
+                      ).map((opt) => (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          onClick={() => {
+                            setRentPeriod(opt.value);
+                            setPriceInput(opt.def);
+                          }}
+                          className={`min-h-[44px] rounded-xl text-[14px] font-semibold transition-all ${
+                            rentPeriod === opt.value
+                              ? "bg-[#0D7A5F] text-[#FFFFFF] shadow-sm"
+                              : "text-[#5E6470] hover:text-[#111315]"
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 <div>
                   <label className="block text-[15px] font-semibold text-[#111315]">
@@ -550,13 +608,17 @@ export function ProfileView({
                     >
                       {listingIntent === "sale"
                         ? "Sale Price (₦)"
-                        : "Monthly Rent (₦)"}
+                        : rentPeriod === "yearly"
+                          ? "Yearly Rent (₦)"
+                          : rentPeriod === "daily"
+                            ? "Daily Rent (₦)"
+                            : "Hourly Rent (₦)"}
                     </label>
                     <input
                       id="prop-price"
                       type="number"
-                      min={listingIntent === "sale" ? 10000000 : 150000}
-                      step={listingIntent === "sale" ? 5000000 : 50000}
+                      min={listingIntent === "sale" ? 10000000 : 20000}
+                      step={listingIntent === "sale" ? 5000000 : 10000}
                       value={priceInput}
                       onChange={(e) => setPriceInput(e.target.value)}
                       className="mt-2 min-h-[48px] w-full rounded-2xl border border-[#E5E7EB] bg-[#F6F7F9] px-4 font-price text-[16px] font-semibold text-[#111315] focus:border-[#111315] focus:bg-[#FFFFFF] focus:outline-none"

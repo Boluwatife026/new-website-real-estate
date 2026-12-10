@@ -234,7 +234,10 @@ export function InteractiveMapView({
                   >
                     {activeProperty.listingIntent === "sale"
                       ? "For Sale"
-                      : "For Rent"}
+                      : `For Rent • ${
+                          getPropertyDisplayPrice(activeProperty, billingCycle)
+                            .periodLabel
+                        }`}
                   </span>
                 </div>
 

@@ -56,7 +56,7 @@ const DEFAULT_FILTERS: FilterState = {
   beds: null,
   baths: null,
   verifiedOnly: false,
-  billingCycle: "monthly",
+  billingCycle: "all",
 };
 
 export default function KoraMarketplaceApp() {
@@ -368,25 +368,35 @@ export default function KoraMarketplaceApp() {
             })}
           </nav>
 
-          {/* Right Action: Billing Cycle Pill */}
+          {/* Right Action: Rent Rate Period Pill (All / Yearly / Daily / Per Hour) */}
           <div className="flex items-center gap-2">
             <div className="inline-flex rounded-full bg-[#F6F7F9] p-1">
-              {(["monthly", "annual"] as const).map((cycle) => {
-                const active = filters.billingCycle === cycle;
+              {(
+                [
+                  { value: "all", label: "All" },
+                  { value: "yearly", label: "Yearly" },
+                  { value: "daily", label: "Daily" },
+                  { value: "hourly", label: "Per Hour" },
+                ] as const
+              ).map((cycle) => {
+                const active = filters.billingCycle === cycle.value;
                 return (
                   <button
-                    key={cycle}
+                    key={cycle.value}
                     type="button"
                     onClick={() =>
-                      setFilters((prev) => ({ ...prev, billingCycle: cycle }))
+                      setFilters((prev) => ({
+                        ...prev,
+                        billingCycle: cycle.value,
+                      }))
                     }
-                    className={`min-h-[36px] rounded-full px-3.5 text-[14px] font-semibold capitalize transition-all ${
+                    className={`min-h-[36px] rounded-full px-3 text-[14px] font-semibold transition-all ${
                       active
                         ? "bg-[#FFFFFF] text-[#111315] shadow-sm"
                         : "text-[#5E6470] hover:text-[#111315]"
                     }`}
                   >
-                    {cycle === "monthly" ? "Monthly" : "Annual"}
+                    {cycle.label}
                   </button>
                 );
               })}

@@ -51,10 +51,11 @@ export function PropertyCard({
     setTimeout(() => setCopiedLink(false), 1800);
   };
 
-  const { amount: displayPrice, suffix: priceSuffix } = getPropertyDisplayPrice(
-    property,
-    billingCycle
-  );
+  const {
+    amount: displayPrice,
+    suffix: priceSuffix,
+    periodLabel,
+  } = getPropertyDisplayPrice(property, billingCycle);
   const isForSale = property.listingIntent === "sale";
 
   const handlePrev = (e: React.MouseEvent) => {
@@ -115,7 +116,7 @@ export function PropertyCard({
                   : "bg-[#FFFFFF]/95 text-[#111315] backdrop-blur-sm"
               }`}
             >
-              {isForSale ? "For Sale" : "For Rent"}
+              {isForSale ? "For Sale" : `For Rent • ${periodLabel}`}
             </span>
             {property.verified && (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0D7A5F] px-3 py-1 text-[14px] font-semibold text-[#FFFFFF] shadow-sm">

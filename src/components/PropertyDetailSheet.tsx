@@ -113,10 +113,11 @@ export function PropertyDetailSheet({
 
   if (!property) return null;
 
-  const { amount: displayPrice, suffix } = getPropertyDisplayPrice(
-    property,
-    billingCycle
-  );
+  const {
+    amount: displayPrice,
+    suffix,
+    periodLabel,
+  } = getPropertyDisplayPrice(property, billingCycle);
   const isForSale = property.listingIntent === "sale";
 
   const handleShare = async () => {
@@ -264,7 +265,7 @@ export function PropertyDetailSheet({
                       : "border border-[#E5E7EB] bg-[#F6F7F9] text-[#111315]"
                   }`}
                 >
-                  {isForSale ? "For Sale" : "For Rent"}
+                  {isForSale ? "For Sale" : `For Rent • ${periodLabel}`}
                 </span>
                 {property.verified && (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0D7A5F] px-3 py-1 text-[14px] font-semibold text-[#FFFFFF]">
@@ -540,7 +541,9 @@ export function PropertyDetailSheet({
               )}
             </p>
             <p className="text-[14px] font-medium text-[#0D7A5F]">
-              {isForSale ? "Outright purchase • Verified title" : "Zero hidden fees"}
+              {isForSale
+                ? "Outright purchase • Verified title"
+                : `${periodLabel} rent • Zero hidden fees`}
             </p>
           </div>
 

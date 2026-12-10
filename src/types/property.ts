@@ -22,7 +22,9 @@ export type PropertyType =
 
 export type ListingIntent = "rent" | "sale";
 
-export type BillingCycle = "monthly" | "annual";
+export type RentPeriod = "yearly" | "daily" | "hourly";
+
+export type BillingCycle = "all" | RentPeriod;
 
 export type AppTab = "explore" | "saved" | "messages" | "profile";
 
@@ -62,6 +64,9 @@ export interface Property {
   address: string;
   monthlyPrice: number;
   annualPrice: number;
+  dailyPrice?: number;
+  hourlyPrice?: number;
+  rentPeriod?: RentPeriod;
   salePrice?: number;
   beds: number;
   baths: number;

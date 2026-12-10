@@ -122,25 +122,32 @@ export function FilterBottomSheet({
           {filters.listingIntent !== "sale" && (
             <div>
               <p className="text-[16px] font-semibold text-[#111315]">
-                Rent Payment Cycle
+                Rent Rate Period
               </p>
-              <div className="mt-3 grid grid-cols-2 gap-2.5 rounded-2xl bg-[#F6F7F9] p-1.5">
-                {(["monthly", "annual"] as const).map((cycle) => {
-                  const active = filters.billingCycle === cycle;
+              <div className="mt-3 grid grid-cols-2 gap-2 rounded-2xl bg-[#F6F7F9] p-1.5 sm:grid-cols-4">
+                {(
+                  [
+                    { value: "all", label: "All Rates" },
+                    { value: "yearly", label: "Yearly" },
+                    { value: "daily", label: "Daily" },
+                    { value: "hourly", label: "Per Hour" },
+                  ] as const
+                ).map((cycle) => {
+                  const active = filters.billingCycle === cycle.value;
                   return (
                     <button
-                      key={cycle}
+                      key={cycle.value}
                       type="button"
                       onClick={() =>
-                        onChange({ ...filters, billingCycle: cycle })
+                        onChange({ ...filters, billingCycle: cycle.value })
                       }
-                      className={`min-h-[44px] rounded-xl text-[15px] font-semibold capitalize transition-all ${
+                      className={`min-h-[44px] rounded-xl text-[14px] font-semibold transition-all ${
                         active
                           ? "bg-[#111315] text-[#FFFFFF] shadow-sm"
                           : "text-[#5E6470] hover:text-[#111315]"
                       }`}
                     >
-                      {cycle} Rent
+                      {cycle.label}
                     </button>
                   );
                 })}

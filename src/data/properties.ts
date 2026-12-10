@@ -3,6 +3,7 @@ import {
   ChatThread,
   Property,
   PropertyType,
+  RentPeriod,
 } from "@/types/property";
 
 export const INITIAL_PROPERTIES: Property[] = [
@@ -158,6 +159,8 @@ export const INITIAL_PROPERTIES: Property[] = [
     address: "41 Akin Adesola Street, Victoria Island",
     monthlyPrice: 950000,
     annualPrice: 10500000,
+    dailyPrice: 120000,
+    rentPeriod: "daily",
     beds: 1,
     baths: 1,
     sqft: 820,
@@ -347,6 +350,8 @@ export const INITIAL_PROPERTIES: Property[] = [
     address: "16 Isaac John Street, Ikeja GRA",
     monthlyPrice: 750000,
     annualPrice: 8200000,
+    dailyPrice: 95000,
+    rentPeriod: "daily",
     beds: 2,
     baths: 2,
     sqft: 1050,
@@ -537,6 +542,9 @@ export const INITIAL_PROPERTIES: Property[] = [
     address: "9 Ozumba Mbadiwe Avenue, Victoria Island",
     monthlyPrice: 1600000,
     annualPrice: 18000000,
+    dailyPrice: 1200000,
+    hourlyPrice: 185000,
+    rentPeriod: "hourly",
     beds: 0,
     baths: 6,
     sqft: 6200,
@@ -746,19 +754,49 @@ export function isCommercialOrLand(type: PropertyType): boolean {
   );
 }
 
+export function getRentPeriodLabel(period: RentPeriod): string {
+  switch (period) {
+    case "yearly":
+      return "Yearly";
+    case "daily":
+      return "Daily";
+    case "hourly":
+      return "Per Hour";
+  }
+}
+
 export function getPropertyDisplayPrice(
   property: Property,
   billingCycle: BillingCycle
-): { amount: number; suffix: string } {
+): { amount: number; suffix: string; periodLabel: string } {
   if (property.listingIntent === "sale") {
     return {
       amount: property.salePrice ?? property.annualPrice * 12,
       suffix: "",
+      periodLabel: "For Sale",
     };
   }
-  return billingCycle === "monthly"
-    ? { amount: property.monthlyPrice, suffix: "/mo" }
-    : { amount: property.annualPrice, suffix: "/yr" };
+
+  const effectivePeriod: RentPeriod =
+    billingCycle === "all" ? (property.rentPeriod ?? "yearly") : billingCycle;
+
+  if (effectivePeriod === "hourly") {
+    const hourly =
+      property.hourlyPrice ?? Math.max(25000, Math.round(property.monthlyPrice / 120));
+    return { amount: hourly, suffix: "/hr", periodLabel: "Per Hour" };
+  }
+
+  if (effectivePeriod === "daily") {
+    const daily =
+      property.dailyPrice ?? Math.max(40000, Math.round(property.monthlyPrice / 20));
+    return { amount: daily, suffix: "/day", periodLabel: "Daily" };
+  }
+
+  return {
+    amount: property.annualPrice,
+    suffix: "/yr",
+    periodLabel: "Yearly",
+  };
 }
 
 const USER_PROPERTIES_STORAGE_KEY = "kora_user_properties_v1";
@@ -809,13 +847,15 @@ export const COMPANY_CONTACT = {
 } as const;
 
 export function buildCompanyWhatsAppUrl(property: Property): string {
-  const intent = property.listingIntent === "sale" ? "For Sale" : "For Rent";
-  const priceText =
+  const { amount, suffix, periodLabel } = getPropertyDisplayPrice(
+    property,
+    "all"
+  );
+  const intent =
     property.listingIntent === "sale"
-      ? formatPrice(property.salePrice ?? property.annualPrice * 12)
-      : `${formatPrice(property.monthlyPrice)}/mo (${formatPrice(
-          property.annualPrice
-        )}/yr)`;
+      ? "For Sale"
+      : `For Rent (${periodLabel})`;
+  const priceText = `${formatPrice(amount)}${suffix}`;
   const message = `Hello ${COMPANY_CONTACT.name}, I'm interested in "${property.title}" (${intent}) in ${property.neighborhood}, Lagos listed at ${priceText}. Could you share more details or help me proceed?`;
   return `https://wa.me/${COMPANY_CONTACT.whatsappNumber}?text=${encodeURIComponent(
     message

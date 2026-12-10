@@ -38,6 +38,7 @@ import {
   copyTextToClipboard,
   findPropertyById,
   formatPrice,
+  getPropertyDisplayPrice,
   isCommercialOrLand,
 } from "@/data/properties";
 
@@ -138,8 +139,11 @@ function StandalonePropertyShareContent() {
 
   const isForSale = property.listingIntent === "sale";
   const fullSalePrice = property.salePrice ?? property.annualPrice * 12;
-  const primaryPrice = isForSale ? fullSalePrice : property.annualPrice;
-  const primarySuffix = isForSale ? "" : "/yr";
+  const {
+    amount: primaryPrice,
+    suffix: primarySuffix,
+    periodLabel,
+  } = getPropertyDisplayPrice(property, "all");
 
   const selectedPayAmount = (() => {
     if (paymentOption === "custom") {
@@ -150,9 +154,10 @@ function StandalonePropertyShareContent() {
         ? Math.round(fullSalePrice * 0.1)
         : fullSalePrice;
     }
-    return paymentOption === "monthly"
-      ? property.monthlyPrice
-      : property.annualPrice;
+    if (paymentOption === "monthly") {
+      return property.dailyPrice ?? property.monthlyPrice;
+    }
+    return primaryPrice;
   })();
 
   const handleCopyShareLink = async () => {
@@ -247,7 +252,7 @@ function StandalonePropertyShareContent() {
                     : "bg-[#FFFFFF]/95 text-[#111315]"
                 }`}
               >
-                {isForSale ? "For Sale" : "For Rent"}
+                {isForSale ? "For Sale" : `For Rent • ${periodLabel}`}
               </span>
               {property.verified && (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0D7A5F] px-3.5 py-1 text-[14px] font-semibold text-[#FFFFFF] shadow-sm">
@@ -303,8 +308,8 @@ function StandalonePropertyShareContent() {
                   )}
                 </p>
                 {!isForSale && (
-                  <p className="font-price text-[15px] font-semibold text-[#0D7A5F]">
-                    {formatPrice(property.monthlyPrice)}/mo
+                  <p className="text-[14px] font-semibold text-[#0D7A5F]">
+                    {periodLabel} Rent Rate
                   </p>
                 )}
               </div>
@@ -632,7 +637,7 @@ function StandalonePropertyShareContent() {
                               : "border border-[#E5E7EB] bg-[#FFFFFF] text-[#111315]"
                           }`}
                         >
-                          Annual Rent
+                          {periodLabel} Rate
                         </button>
                         <button
                           type="button"
@@ -643,7 +648,7 @@ function StandalonePropertyShareContent() {
                               : "border border-[#E5E7EB] bg-[#FFFFFF] text-[#111315]"
                           }`}
                         >
-                          Monthly Rent
+                          {property.dailyPrice ? "Daily Rate" : "Monthly"}
                         </button>
                         <button
                           type="button"
