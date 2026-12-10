@@ -131,15 +131,15 @@ export function FilterBottomSheet({
                 </div>
                 <input
                   type="range"
-                  min={500}
-                  max={4500}
-                  step={100}
+                  min={200000}
+                  max={2800000}
+                  step={50000}
                   value={filters.minPrice}
                   onChange={(e) => {
                     const val = Number(e.target.value);
                     onChange({
                       ...filters,
-                      minPrice: Math.min(val, filters.maxPrice - 200),
+                      minPrice: Math.min(val, filters.maxPrice - 100000),
                     });
                   }}
                   className="kora-slider"
@@ -155,15 +155,15 @@ export function FilterBottomSheet({
                 </div>
                 <input
                   type="range"
-                  min={1000}
-                  max={5000}
-                  step={100}
+                  min={300000}
+                  max={3000000}
+                  step={50000}
                   value={filters.maxPrice}
                   onChange={(e) => {
                     const val = Number(e.target.value);
                     onChange({
                       ...filters,
-                      maxPrice: Math.max(val, filters.minPrice + 200),
+                      maxPrice: Math.max(val, filters.minPrice + 100000),
                     });
                   }}
                   className="kora-slider"

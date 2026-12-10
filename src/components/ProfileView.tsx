@@ -40,6 +40,8 @@ const NEIGHBORHOODS = [
   "Lekki Phase 1",
   "Yaba",
   "Ikeja GRA",
+  "Surulere",
+  "Gbagada",
 ];
 
 export function ProfileView({
@@ -53,7 +55,7 @@ export function ProfileView({
   const [title, setTitle] = useState("");
   const [type, setType] = useState<PropertyType>("Apartment");
   const [neighborhood, setNeighborhood] = useState(NEIGHBORHOODS[0]);
-  const [monthlyPrice, setMonthlyPrice] = useState("1800");
+  const [monthlyPrice, setMonthlyPrice] = useState("650000");
   const [beds, setBeds] = useState(2);
   const [baths, setBaths] = useState(2);
   const [sqft, setSqft] = useState("1150");
@@ -61,7 +63,7 @@ export function ProfileView({
 
   const handlePublish = (e: React.FormEvent) => {
     e.preventDefault();
-    const numericPrice = Math.max(400, Number(monthlyPrice) || 1800);
+    const numericPrice = Math.max(150000, Number(monthlyPrice) || 650000);
     const numericSqft = Math.max(300, Number(sqft) || 1100);
 
     const newProp: Property = {
@@ -69,7 +71,7 @@ export function ProfileView({
       title: title.trim() || `${neighborhood} Modern ${type}`,
       type,
       neighborhood,
-      city: "Lagos",
+      city: "Lagos, Nigeria",
       address: `${Math.floor(10 + Math.random() * 80)} Central Avenue, ${neighborhood}`,
       monthlyPrice: numericPrice,
       annualPrice: Math.round(numericPrice * 11),
@@ -140,7 +142,7 @@ export function ProfileView({
               </span>
             </div>
             <p className="mt-0.5 text-[15px] text-[#5E6470]">
-              Renter &amp; Verified Host • Lagos, NG
+              Renter &amp; Verified Host • Lagos, Nigeria
             </p>
           </div>
         </div>
@@ -418,13 +420,13 @@ export function ProfileView({
                       htmlFor="prop-price"
                       className="block text-[15px] font-semibold text-[#111315]"
                     >
-                      Monthly Rent (USD)
+                      Monthly Rent (₦)
                     </label>
                     <input
                       id="prop-price"
                       type="number"
-                      min={400}
-                      step={50}
+                      min={150000}
+                      step={50000}
                       value={monthlyPrice}
                       onChange={(e) => setMonthlyPrice(e.target.value)}
                       className="mt-2 min-h-[48px] w-full rounded-2xl border border-[#E5E7EB] bg-[#F6F7F9] px-4 font-price text-[16px] font-semibold text-[#111315] focus:border-[#111315] focus:bg-[#FFFFFF] focus:outline-none"

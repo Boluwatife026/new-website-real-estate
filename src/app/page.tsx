@@ -41,8 +41,8 @@ const CATEGORIES: PropertyCategory[] = [
 ];
 
 const DEFAULT_FILTERS: FilterState = {
-  minPrice: 500,
-  maxPrice: 5000,
+  minPrice: 200000,
+  maxPrice: 3000000,
   beds: null,
   baths: null,
   verifiedOnly: false,
@@ -278,6 +278,9 @@ export default function KoraMarketplaceApp() {
             <span className="text-[20px] font-bold tracking-[-0.03em] text-[#111315]">
               Kora
             </span>
+            <span className="hidden rounded-full bg-[#F6F7F9] px-3 py-1 text-[14px] font-semibold text-[#5E6470] sm:inline-flex">
+              Lagos, NG
+            </span>
           </button>
 
           {/* Desktop Navigation Tabs */}
@@ -370,8 +373,8 @@ export default function KoraMarketplaceApp() {
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Where do you want to live?"
-                      aria-label="Where do you want to live?"
+                      placeholder="Where in Lagos do you want to live?"
+                      aria-label="Where in Lagos do you want to live?"
                       className="w-full bg-transparent text-[16px] font-medium text-[#111315] placeholder:text-[#5E6470] focus:outline-none"
                     />
                     {searchQuery && (
@@ -451,8 +454,8 @@ export default function KoraMarketplaceApp() {
                 <div className="mb-4 flex items-baseline justify-between gap-3">
                   <h1 className="text-[22px] font-bold tracking-[-0.02em] text-[#111315] sm:text-[24px]">
                     {selectedCategory === "All"
-                      ? "Available Rentals"
-                      : `${selectedCategory} for Rent`}
+                      ? "Available Rentals in Lagos"
+                      : `${selectedCategory} in Lagos`}
                   </h1>
                   <p className="text-[14px] font-semibold text-[#5E6470]">
                     {filteredProperties.length}{" "}

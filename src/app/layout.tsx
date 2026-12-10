@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Kora — Rent Verified Homes & Apartments",
+  title: "Kora Lagos — Rent Verified Homes & Apartments in Lagos, Nigeria",
   description:
-    "Modern, mobile-first house and apartment renting marketplace. Explore verified listings, view interactive maps, and book inspections in seconds.",
+    "Modern, mobile-first house and apartment renting marketplace in Lagos, Nigeria. Explore verified listings in VI, Ikoyi, Lekki, Yaba, and Ikeja GRA.",
 };
 
 export const viewport: Viewport = {

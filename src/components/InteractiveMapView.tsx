@@ -10,7 +10,7 @@ import {
   X,
 } from "lucide-react";
 import { BillingCycle, Property } from "@/types/property";
-import { formatPrice } from "@/data/properties";
+import { formatCompactPrice, formatPrice } from "@/data/properties";
 
 interface InteractiveMapViewProps {
   properties: Property[];
@@ -105,6 +105,9 @@ export function InteractiveMapView({
         <span className="pointer-events-none absolute left-[48%] top-[34%] text-[14px] font-semibold tracking-wide text-[#5E6470]/80 uppercase">
           Ikoyi
         </span>
+        <span className="pointer-events-none absolute left-[6%] top-[59%] text-[14px] font-medium italic tracking-wide text-[#5E6470]/70">
+          Lagos Lagoon
+        </span>
         <span className="pointer-events-none absolute left-[24%] top-[69%] text-[14px] font-semibold tracking-wide text-[#5E6470]/80 uppercase">
           Victoria Island
         </span>
@@ -115,10 +118,11 @@ export function InteractiveMapView({
         {/* Interactive Price Pins */}
         {properties.map((property) => {
           const isActive = property.id === selectedPropertyId;
-          const pinPrice =
+          const pinPrice = formatCompactPrice(
             billingCycle === "monthly"
-              ? formatPrice(property.monthlyPrice)
-              : `$${(property.annualPrice / 1000).toFixed(1)}k`;
+              ? property.monthlyPrice
+              : property.annualPrice
+          );
 
           return (
             <button
@@ -178,7 +182,7 @@ export function InteractiveMapView({
 
       {/* Top-left Active Count Pill */}
       <div className="pointer-events-none absolute left-4 top-4 z-30 rounded-full bg-[#FFFFFF]/95 px-4 py-2 text-[14px] font-semibold text-[#111315] shadow-[0_2px_10px_rgba(17,19,21,0.1)] backdrop-blur-sm">
-        {properties.length} {properties.length === 1 ? "home" : "homes"} in area
+        {properties.length} {properties.length === 1 ? "home" : "homes"} in Lagos
       </div>
 
       {/* Floating Bottom Property Preview Card when a pin is tapped */}

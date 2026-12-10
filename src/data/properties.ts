@@ -6,10 +6,10 @@ export const INITIAL_PROPERTIES: Property[] = [
     title: "The Mercer Glass Residence",
     type: "Apartment",
     neighborhood: "Victoria Island",
-    city: "Lagos",
-    address: "14 Adeola Odeku Way, Victoria Island",
-    monthlyPrice: 2400,
-    annualPrice: 26500,
+    city: "Lagos, Nigeria",
+    address: "14 Adeola Odeku Street, Victoria Island",
+    monthlyPrice: 1250000,
+    annualPrice: 13500000,
     beds: 2,
     baths: 2,
     sqft: 1240,
@@ -21,9 +21,9 @@ export const INITIAL_PROPERTIES: Property[] = [
       "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80",
     ],
     description:
-      "Floor-to-ceiling architectural glass apartment featuring acoustic glazing, chef-grade quartz kitchen, smart keyless entry, and uninterrupted 24/7 power backup in the heart of Victoria Island.",
+      "Floor-to-ceiling architectural glass apartment in the heart of Victoria Island. Features Band A + 24/7 generator & inverter backup, treated water supply, fitted quartz kitchen, and smart keyless access.",
     amenities: [
-      { id: "a1", label: "Gigabit Fiber", icon: "wifi" },
+      { id: "a1", label: "Fiber & Starlink", icon: "wifi" },
       { id: "a2", label: "24/7 Power", icon: "zap" },
       { id: "a3", label: "Armed Security", icon: "shield" },
       { id: "a4", label: "Covered Parking", icon: "car" },
@@ -44,7 +44,7 @@ export const INITIAL_PROPERTIES: Property[] = [
     nearbyPlaces: [
       { name: "Eko Atlantic Boulevard", distance: "6 min drive" },
       { name: "Landmark Beachfront", distance: "8 min drive" },
-      { name: "Civic Towers Transit", distance: "4 min walk" },
+      { name: "Civic Towers VI", distance: "4 min walk" },
     ],
   },
   {
@@ -52,10 +52,10 @@ export const INITIAL_PROPERTIES: Property[] = [
     title: "Bourdillon Courtyard Duplex",
     type: "Duplex",
     neighborhood: "Ikoyi",
-    city: "Lagos",
+    city: "Lagos, Nigeria",
     address: "8 Glover Close, Old Ikoyi",
-    monthlyPrice: 4200,
-    annualPrice: 46800,
+    monthlyPrice: 2500000,
+    annualPrice: 28000000,
     beds: 4,
     baths: 4,
     sqft: 2850,
@@ -67,7 +67,7 @@ export const INITIAL_PROPERTIES: Property[] = [
       "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
     ],
     description:
-      "Minimalist double-height terrace duplex surrounded by mature palms. Includes a private plunge pool, home office suite, inverter-solar hybrid power, and private two-car driveway.",
+      "Minimalist double-height 4-bedroom terrace duplex with BQ in serene Old Ikoyi. Includes a private plunge pool, dedicated study, solar-inverter hybrid power, and private two-car driveway.",
     amenities: [
       { id: "a1", label: "Private Pool", icon: "waves" },
       { id: "a2", label: "24/7 Power", icon: "zap" },
@@ -90,18 +90,18 @@ export const INITIAL_PROPERTIES: Property[] = [
     nearbyPlaces: [
       { name: "Ikoyi Club 1938", distance: "5 min drive" },
       { name: "Falomo Bridge", distance: "4 min drive" },
-      { name: "Bourdillon Park", distance: "3 min walk" },
+      { name: "Bourdillon Road", distance: "3 min walk" },
     ],
   },
   {
     id: "kora-103",
-    title: "Nordic Loft Studio",
+    title: "Admiralty Loft Studio",
     type: "Studio",
     neighborhood: "Lekki Phase 1",
-    city: "Lagos",
-    address: "22 Admiralty Road, Lekki Phase 1",
-    monthlyPrice: 1150,
-    annualPrice: 12600,
+    city: "Lagos, Nigeria",
+    address: "22 Admiralty Way, Lekki Phase 1",
+    monthlyPrice: 450000,
+    annualPrice: 4800000,
     beds: 0,
     baths: 1,
     sqft: 580,
@@ -113,18 +113,18 @@ export const INITIAL_PROPERTIES: Property[] = [
       "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80",
     ],
     description:
-      "Sunlit open-plan studio designed for remote professionals. Features custom oak built-ins, ergonomic workspace, blackout drapery, and direct walking access to cafes and gyms.",
+      "Sunlit open-plan serviced studio right off Admiralty Way. Built for remote professionals with fast fiber Wi-Fi, 24/7 inverter & estate power, ergonomic desk, and walking distance to cafes and gyms.",
     amenities: [
-      { id: "a1", label: "Gigabit Fiber", icon: "wifi" },
+      { id: "a1", label: "Fiber Internet", icon: "wifi" },
       { id: "a2", label: "24/7 Power", icon: "zap" },
-      { id: "a3", label: "Central AC", icon: "wind" },
+      { id: "a3", label: "Split AC", icon: "wind" },
       { id: "a4", label: "Smart Lock", icon: "lock" },
-      { id: "a5", label: "24/7 Security", icon: "shield" },
+      { id: "a5", label: "Estate Security", icon: "shield" },
       { id: "a6", label: "Weekly Clean", icon: "sparkles" },
     ],
     landlord: {
       id: "l-3",
-      name: "David Mensah",
+      name: "Chinedu Eze",
       avatar:
         "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
       verified: true,
@@ -136,18 +136,18 @@ export const INITIAL_PROPERTIES: Property[] = [
     nearbyPlaces: [
       { name: "Lekki-Ikoyi Link Bridge", distance: "5 min drive" },
       { name: "Admiralty Waterfront", distance: "3 min walk" },
-      { name: "Ebeano Market", distance: "6 min walk" },
+      { name: "Prince Ebeano Mart", distance: "6 min walk" },
     ],
   },
   {
     id: "kora-104",
-    title: "Skyline Executive Short-Let",
+    title: "Akin Adesola Executive Short-Let",
     type: "Short-Let",
     neighborhood: "Victoria Island",
-    city: "Lagos",
+    city: "Lagos, Nigeria",
     address: "41 Akin Adesola Street, Victoria Island",
-    monthlyPrice: 1950,
-    annualPrice: 21500,
+    monthlyPrice: 950000,
+    annualPrice: 10500000,
     beds: 1,
     baths: 1,
     sqft: 820,
@@ -159,9 +159,9 @@ export const INITIAL_PROPERTIES: Property[] = [
       "https://images.unsplash.com/photo-1560448075-bb485b067938?auto=format&fit=crop&w=1200&q=80",
     ],
     description:
-      "Turnkey serviced 1-bedroom residence with panoramic skyline views, hotel-grade linens, espresso bar, concierge desk, and flexible monthly or multi-month leases.",
+      "Turnkey serviced 1-bedroom residence in Victoria Island with rooftop pool access, Starlink Wi-Fi, 24/7 uninterrupted power, concierge desk, and flexible monthly or multi-month stays.",
     amenities: [
-      { id: "a1", label: "Gigabit Fiber", icon: "wifi" },
+      { id: "a1", label: "Starlink Wi-Fi", icon: "wifi" },
       { id: "a2", label: "Rooftop Pool", icon: "waves" },
       { id: "a3", label: "Housekeeping", icon: "sparkles" },
       { id: "a4", label: "Residents Gym", icon: "dumbbell" },
@@ -190,10 +190,10 @@ export const INITIAL_PROPERTIES: Property[] = [
     title: "The Veranda 3-Bed Flat",
     type: "Apartment",
     neighborhood: "Yaba",
-    city: "Lagos",
-    address: "11 Herbert Macaulay Terrace, Yaba",
-    monthlyPrice: 1450,
-    annualPrice: 15800,
+    city: "Lagos, Nigeria",
+    address: "11 Herbert Macaulay Way, Yaba",
+    monthlyPrice: 350000,
+    annualPrice: 3800000,
     beds: 3,
     baths: 3,
     sqft: 1520,
@@ -205,11 +205,11 @@ export const INITIAL_PROPERTIES: Property[] = [
       "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80",
     ],
     description:
-      "Bright, freshly renovated 3-bedroom apartment positioned in Lagos's tech corridor. Features wraparound balcony, en-suite bedrooms, dedicated study nook, and quiet gated compound.",
+      "Bright, freshly renovated 3-bedroom flat in Yaba's tech corridor with fast access to Third Mainland Bridge. Features en-suite rooms, prepaid meter, inverter wiring, and quiet gated compound.",
     amenities: [
       { id: "a1", label: "Fiber Ready", icon: "wifi" },
-      { id: "a2", label: "Inverter Backup", icon: "zap" },
-      { id: "a3", label: "Gated Access", icon: "shield" },
+      { id: "a2", label: "Inverter Ready", icon: "zap" },
+      { id: "a3", label: "Gated Compound", icon: "shield" },
       { id: "a4", label: "2 Parking Spots", icon: "car" },
       { id: "a5", label: "Split AC Units", icon: "wind" },
       { id: "a6", label: "Courtyard", icon: "trees" },
@@ -236,10 +236,10 @@ export const INITIAL_PROPERTIES: Property[] = [
     title: "Parkview Contemporary Duplex",
     type: "Duplex",
     neighborhood: "Ikoyi",
-    city: "Lagos",
-    address: "19 Gerard Road, Parkview Estate",
-    monthlyPrice: 3600,
-    annualPrice: 39900,
+    city: "Lagos, Nigeria",
+    address: "19 Gerard Road, Parkview Estate, Ikoyi",
+    monthlyPrice: 1850000,
+    annualPrice: 20000000,
     beds: 3,
     baths: 3,
     sqft: 2240,
@@ -251,9 +251,9 @@ export const INITIAL_PROPERTIES: Property[] = [
       "https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=1200&q=80",
     ],
     description:
-      "Clean-lined architectural 3-bedroom semi-detached duplex in serene Parkview Estate. Offers double-volume living area, walk-in closets, smart climate controls, and private terrace.",
+      "Clean-lined 3-bedroom semi-detached duplex in prestigious Parkview Estate, Ikoyi. Offers double-volume living area, treated borehole water, 24/7 estate patrol, and private courtyard.",
     amenities: [
-      { id: "a1", label: "Gigabit Fiber", icon: "wifi" },
+      { id: "a1", label: "Fiber Internet", icon: "wifi" },
       { id: "a2", label: "24/7 Power", icon: "zap" },
       { id: "a3", label: "Estate Patrol", icon: "shield" },
       { id: "a4", label: "Private Drive", icon: "car" },
@@ -273,19 +273,19 @@ export const INITIAL_PROPERTIES: Property[] = [
     coordinates: { x: 64, y: 30 },
     nearbyPlaces: [
       { name: "Banana Island Gate", distance: "5 min drive" },
-      { name: "Parkview Marina", distance: "6 min walk" },
+      { name: "Parkview Waterfront", distance: "6 min walk" },
       { name: "Ikoyi Golf Course", distance: "9 min drive" },
     ],
   },
   {
     id: "kora-107",
-    title: "Atrium Minimalist 2-Bed",
+    title: "Freedom Way Minimalist 2-Bed",
     type: "Apartment",
     neighborhood: "Lekki Phase 1",
-    city: "Lagos",
+    city: "Lagos, Nigeria",
     address: "7 Freedom Way, Lekki Phase 1",
-    monthlyPrice: 1750,
-    annualPrice: 19200,
+    monthlyPrice: 650000,
+    annualPrice: 7000000,
     beds: 2,
     baths: 2,
     sqft: 1100,
@@ -297,9 +297,9 @@ export const INITIAL_PROPERTIES: Property[] = [
       "https://images.unsplash.com/photo-1600585154084-4e5fe7c39198?auto=format&fit=crop&w=1200&q=80",
     ],
     description:
-      "Crisp monochrome interiors with matte black hardware, floor-to-ceiling sliding doors, and a sheltered balcony overlooking the Lekki skyline. Zero agency friction.",
+      "Crisp monochrome 2-bedroom apartment off Freedom Way with matte black fixtures, flood-free paved access, 24/7 power, and direct landlord lease with zero hidden agent fees.",
     amenities: [
-      { id: "a1", label: "Gigabit Fiber", icon: "wifi" },
+      { id: "a1", label: "Fiber Internet", icon: "wifi" },
       { id: "a2", label: "24/7 Power", icon: "zap" },
       { id: "a3", label: "Access Control", icon: "shield" },
       { id: "a4", label: "Allocated Bay", icon: "car" },
@@ -308,7 +308,7 @@ export const INITIAL_PROPERTIES: Property[] = [
     ],
     landlord: {
       id: "l-3",
-      name: "David Mensah",
+      name: "Chinedu Eze",
       avatar:
         "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
       verified: true,
@@ -318,20 +318,20 @@ export const INITIAL_PROPERTIES: Property[] = [
     },
     coordinates: { x: 82, y: 50 },
     nearbyPlaces: [
-      { name: "Dome Entertainment Hub", distance: "3 min walk" },
+      { name: "Lekki-Ikoyi Link Bridge", distance: "6 min drive" },
       { name: "Nike Art Gallery", distance: "7 min drive" },
-      { name: "Lekki Express", distance: "4 min drive" },
+      { name: "Lekki Expressway", distance: "4 min drive" },
     ],
   },
   {
     id: "kora-108",
-    title: "The Terrace Garden Short-Let",
+    title: "Isaac John Garden Short-Let",
     type: "Short-Let",
     neighborhood: "Ikeja GRA",
-    city: "Lagos",
+    city: "Lagos, Nigeria",
     address: "16 Isaac John Street, Ikeja GRA",
-    monthlyPrice: 1650,
-    annualPrice: 18000,
+    monthlyPrice: 750000,
+    annualPrice: 8200000,
     beds: 2,
     baths: 2,
     sqft: 1050,
@@ -343,9 +343,9 @@ export const INITIAL_PROPERTIES: Property[] = [
       "https://images.unsplash.com/photo-1600585153490-76fb20a32601?auto=format&fit=crop&w=1200&q=80",
     ],
     description:
-      "Quiet tree-lined residence minutes from the international airport. Fully furnished with high-speed Wi-Fi, smart TV, washer-dryer, and on-demand airport shuttle.",
+      "Quiet tree-lined serviced 2-bedroom apartment in Ikeja GRA, 10 minutes from Murtala Muhammed Airport. Fully furnished with Starlink Wi-Fi, 24/7 power, washer-dryer, and estate security.",
     amenities: [
-      { id: "a1", label: "Gigabit Fiber", icon: "wifi" },
+      { id: "a1", label: "Starlink Wi-Fi", icon: "wifi" },
       { id: "a2", label: "24/7 Power", icon: "zap" },
       { id: "a3", label: "Housekeeping", icon: "sparkles" },
       { id: "a4", label: "Garden Lounge", icon: "trees" },
@@ -354,7 +354,7 @@ export const INITIAL_PROPERTIES: Property[] = [
     ],
     landlord: {
       id: "l-5",
-      name: "Ngozi Eze",
+      name: "Ngozi Nwosu",
       avatar:
         "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80",
       verified: true,
@@ -378,20 +378,20 @@ export const INITIAL_THREADS: ChatThread[] = [
     propertyTitle: "The Mercer Glass Residence",
     propertyImage:
       "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=400&q=80",
-    propertyPrice: 2400,
+    propertyPrice: 1250000,
     landlord: INITIAL_PROPERTIES[0].landlord,
     unreadCount: 1,
     messages: [
       {
         id: "m-1",
         sender: "user",
-        text: "Hi Tunde, is The Mercer Glass Residence available for an inspection this week?",
+        text: "Hi Tunde, is The Mercer Glass Residence in VI available for inspection this week?",
         timestamp: "10:14 AM",
       },
       {
         id: "m-2",
         sender: "landlord",
-        text: "Hello! Yes, it is available right now. I have open slots tomorrow at 11:00 AM or 3:00 PM — both in-person and live video tours work.",
+        text: "Hello! Yes, it is available right now. I have open slots tomorrow at 11:00 AM or 3:00 PM — both physical inspection and live video tour work.",
         timestamp: "10:19 AM",
       },
     ],
@@ -402,20 +402,20 @@ export const INITIAL_THREADS: ChatThread[] = [
     propertyTitle: "Bourdillon Courtyard Duplex",
     propertyImage:
       "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=400&q=80",
-    propertyPrice: 4200,
+    propertyPrice: 2500000,
     landlord: INITIAL_PROPERTIES[1].landlord,
     unreadCount: 0,
     messages: [
       {
         id: "m-3",
         sender: "user",
-        text: "Does the annual rent include estate service charges and power maintenance?",
+        text: "Does the annual rent in Old Ikoyi include estate service charge and power?",
         timestamp: "Yesterday",
       },
       {
         id: "m-4",
         sender: "landlord",
-        text: "Estate security and water treatment are included. Power is metered transparently via smart prepaid units.",
+        text: "Estate security, waste disposal, and treated water are included. Power is on Band A + estate generator with transparent smart prepaid metering.",
         timestamp: "Yesterday",
       },
     ],
@@ -423,5 +423,16 @@ export const INITIAL_THREADS: ChatThread[] = [
 ];
 
 export function formatPrice(amount: number): string {
-  return `$${amount.toLocaleString("en-US")}`;
+  return `₦${amount.toLocaleString("en-NG")}`;
+}
+
+export function formatCompactPrice(amount: number): string {
+  if (amount >= 1_000_000) {
+    const millions = amount / 1_000_000;
+    return `₦${Number(millions.toFixed(2))}M`;
+  }
+  if (amount >= 1_000) {
+    return `₦${Math.round(amount / 1_000)}k`;
+  }
+  return `₦${amount}`;
 }
